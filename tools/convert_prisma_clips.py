@@ -193,8 +193,9 @@ def main():
             rows.append(dict(clip=stem, error=str(e)))
             continue
         err = None
+        rel = None
         if not args.no_verify:
-            err, bad = rt.verify(act, intended)
+            err, bad, rel = rt.verify(act, intended)
         out = os.path.join(out_dir, stem + ".bin")
         written, frames, size = PR.AS.save_bin(act, out, export_dir, flags, loop=loop)
         fbx = None
@@ -214,7 +215,7 @@ def main():
         print(f"[convert] {stem:16} -> {os.path.basename(out):22} "
               f"{nframes:3d}fr flags=0x{flags:08X} loop={str(bool(loop)):5} "
               f"{size:5d}B target={target or 'candidate'}"
-              + (f" verify={err:.2g}" if err is not None else ""))
+              + (f" verify={err:.2g} ({rel:.1g} of scale)" if err is not None else ""))
 
     with open(os.path.join(out_dir, "converted.json"), "w", encoding="utf-8") as fh:
         json.dump(rows, fh, indent=1)

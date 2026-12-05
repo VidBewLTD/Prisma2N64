@@ -66,6 +66,12 @@ FLAG_TRANSN = 0x80000000
 FLAG_XROTN = 0x40000000
 FLAG_YROTN = 0x20000000
 
+# A correct bake is limited by Blender's single-precision pose maths, which lands about
+# 1e-7 of the scale of the values compared. Judge a bake against that ratio: the same
+# relative error is 1e-4 on a joint near the origin and 2e-3 on one that swings
+# thousands of units out, so an absolute limit flags good clips that reach far.
+VERIFY_REL_TOL = 1e-5
+
 
 def vec(v):
     return Vector(v)
@@ -388,6 +394,13 @@ class Retargeter:
         return act, nframes, intended
 
     def verify(self, act, intended):
+        """(worst error, its bone, the same error relative to the scale compared).
+
+        The pose is single precision inside Blender, so a correct bake differs from the
+        intent by a few float32 steps of whatever magnitude the bone reaches: the same
+        bake reads ~1e-4 on a joint near the origin and ~2e-3 on one that swings
+        thousands of units out. The relative figure is the one to judge by.
+        """
         if self.gs is not None:
             self.gs.use(act)
             sample = self.gs.sample
@@ -395,16 +408,31 @@ class Retargeter:
             sample = self._sample_locals
         worst = 0.0
         worst_b = None
+        worst_rel = 0.0
         for fr, want in enumerate(intended):
             bpy.context.scene.frame_set(fr)
             got = sample(fr)
+            # Normalise each bone by how far out its world matrix reaches: the pose is
+            # stored and inverted in world space, so that is where the float32 steps
+            # that make up a correct bake's error are sized. A bone's own local values
+            # say nothing - a joint 135 units out passes its error on to children whose
+            # locals are small.
+            world = {}
+            for b in self.order:
+                if b in want:
+                    p = self.gparent.get(b)
+                    world[b] = (world[p] @ want[b]) if p in world else want[b]
             for b in self.order:
                 if b not in got or b not in want:
                     continue
-                d = max(abs(got[b][r][c] - want[b][r][c]) for r in range(4) for c in range(4))
+                w, g = want[b], got[b]
+                d = max(abs(g[r][c] - w[r][c]) for r in range(4) for c in range(4))
+                ref = world[b]
+                scale = max(1.0, max(abs(ref[r][c]) for r in range(3) for c in range(4)))
+                worst_rel = max(worst_rel, d / scale)
                 if d > worst:
                     worst, worst_b = float(d), b
-        return worst, worst_b
+        return worst, worst_b, float(worst_rel)
 
     # -- FBX -------------------------------------------------------------
     def _fbx_meshes(self):
@@ -564,9 +592,10 @@ def main():
     print(f"[retarget] {os.path.basename(args.input)}: {nf} frames @ {rt.fps}fps, "
           f"flags=0x{flags:08X}, loop={loop}, mode={args.retarget}")
     if not args.no_verify:
-        err, bone = rt.verify(act, intended)
-        print(f"[retarget] verify: worst action sample error {err:.6g} ({bone})")
-        if err > 1e-3:
+        err, bone, rel = rt.verify(act, intended)
+        print(f"[retarget] verify: worst action sample error {err:.6g} ({bone}), "
+              f"{rel:.2g} of the coordinate scale")
+        if rel > VERIFY_REL_TOL:
             print("[retarget] WARNING: action does not reproduce the intended locals")
     if args.out.lower() != "none":
         if AS is None:
