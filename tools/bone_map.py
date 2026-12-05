@@ -290,7 +290,7 @@ def _name_key(n):
     return ("txt", alpha) if alpha else None
 
 
-def pair_cost(a, b):
+def pair_cost(a, b, names=True):
     c = 0.0
     c += W_DEPTH * abs(a["depth"] - b["depth"])
     c += W_NCHILD * abs(a["nchild"] - b["nchild"])
@@ -300,7 +300,7 @@ def pair_cost(a, b):
     c += W_REL_LEN * abs(a["rel_len"] - b["rel_len"])
     c += W_POS * float(np.linalg.norm(a["pos"] - b["pos"]))
     ka, kb = _name_key(a["name"]), _name_key(b["name"])
-    if ka is not None and ka == kb:
+    if names and ka is not None and ka == kb:
         c -= NAME_BONUS
     return max(0.0, c)
 
@@ -441,12 +441,12 @@ def _solve_structured(cost, assign, s_nodes, t_bones, s_parent_of, depth_of_bone
     return assign
 
 
-def _solve(s_sig, s_nodes, t_sig, t_nodes):
+def _solve(s_sig, s_nodes, t_sig, t_nodes, names=True):
     """Cost matrix + assignment for one candidate alignment."""
     cost = np.zeros((len(s_nodes), len(t_nodes)))
     for r, si in enumerate(s_nodes):
         for c, tj in enumerate(t_nodes):
-            cost[r, c] = pair_cost(s_sig[si], t_sig[tj])
+            cost[r, c] = pair_cost(s_sig[si], t_sig[tj], names)
     assign = hungarian(cost)
     total = sum(cost[r, c] for r, c in enumerate(assign) if c >= 0)
     return cost, assign, total
@@ -478,6 +478,22 @@ def build_map(source_path, target_path):
     t_pts = joint_positions(t_world, t_joints)
     c_src, c_tgt = s_pts.mean(axis=0), t_pts.mean(axis=0)
 
+    depth_of_bone = {t_bones[c]: t_sig[tj]["depth"] for c, tj in enumerate(t_joints)}
+    t_parent_name = {}
+    for i in t_joints:
+        p = tgt.parent.get(i)
+        while p is not None and (tgt.names[p] or "") not in FIGHTER_JOINTS:
+            p = tgt.parent.get(p)
+        t_parent_name[tgt.names[i]] = tgt.names[p] if p is not None else None
+    seed = _name_seed(s_joints, src.names, t_bones)
+
+    # Joint numbers have to agree with the skeleton before they may count for anything. A
+    # permuted numbering pairs each joint with a bone on another branch, and its bonus then
+    # pulls the solve toward the wrong limb, so that rig is matched on shape alone. An
+    # incomplete but consistent numbering (some joints unnamed) still earns its bonus.
+    names_ok = not _structural_check(seed, s_joints, t_bones, src.parent, depth_of_bone,
+                                     t_parent_name)
+
     # Candidate alignments: none, one derived from matching names, and PCA axes.
     cands = [np.eye(3)]
     by_name = {src.names[i]: i for i in s_joints}
@@ -492,31 +508,20 @@ def build_map(source_path, target_path):
         sw = rotate_worlds(s_world, rot, c_src, c_tgt) if not np.allclose(rot, np.eye(3)) \
             else s_world
         sig, _ = signatures(src, s_joints, sw)
-        cost, assign, total = _solve(sig, s_joints, t_sig, t_joints)
+        cost, assign, total = _solve(sig, s_joints, t_sig, t_joints, names_ok)
         if best is None or total < best[0]:
             best = (total, rot, sw, sig, cost, assign)
     _, align, s_aligned, s_sig, cost, assign = best
-    depth_of_bone = {t_bones[c]: t_sig[tj]["depth"] for c, tj in enumerate(t_joints)}
-    t_parent_name = {}
-    for i in t_joints:
-        p = tgt.parent.get(i)
-        while p is not None and (tgt.names[p] or "") not in FIGHTER_JOINTS:
-            p = tgt.parent.get(p)
-        t_parent_name[tgt.names[i]] = tgt.names[p] if p is not None else None
-    seed = _name_seed(s_joints, src.names, t_bones)
 
     # A numbering that pairs every joint by name *and* forms a clean tree map is a real
     # correspondence rather than a coincidence, so those pairs are held past MAX_COST: a
     # character with different limb proportions still has the fighter's skeleton, and its
-    # high shape cost is proportion, not a different rig. A foreign numbering (missing,
-    # duplicated or arbitrarily permuted joint numbers) never passes that test, so there it
-    # neither steers the solve nor escapes the cap.
-    seed_ok = (len(seed) == len(s_joints) and all(c >= 0 for c in seed)
-               and len(set(seed)) == len(seed)
-               and not _structural_check(seed, s_joints, t_bones, src.parent, depth_of_bone,
-                                         t_parent_name))
+    # high shape cost is proportion, not a different rig. A foreign numbering never passes
+    # that test, so there it neither steers the solve nor escapes the cap.
+    seed_ok = (names_ok and len(seed) == len(s_joints) and all(c >= 0 for c in seed)
+               and len(set(seed)) == len(seed))
     assign = _solve_structured(cost, assign, s_joints, t_bones, src.parent, depth_of_bone,
-                               t_parent_name, seed=seed if seed_ok else None)
+                               t_parent_name, seed=seed if names_ok else None)
     trusted = {r: c for r, c in enumerate(seed)} if seed_ok else {}
 
     bones = {}
