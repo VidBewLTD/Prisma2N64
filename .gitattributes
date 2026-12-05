@@ -3,3 +3,4 @@
 
 # Binary assets: keep git from touching line endings inside them
 *.fbx binary
+*.bin binary
