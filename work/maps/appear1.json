@@ -1,7 +1,7 @@
 {
  "version": 1,
- "source": "/workspace/chats/d8acf67d6bac54e36b96482d/work/clips/adorabat_animation/appear1.gltf",
- "target": "/workspace/chats/d8acf67d6bac54e36b96482d/work/Adorabat/model.gltf",
+ "source": "work/clips/adorabat_animation/appear1.gltf",
+ "target": "work/Adorabat/model.gltf",
  "scale": 257.504977,
  "align": [
   [

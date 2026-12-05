@@ -616,8 +616,8 @@ def build_map(source_path, target_path):
     scale = float(np.median(scale_samples)) if scale_samples else 1.0
     return _quantise(dict(
         version=1,
-        source=os.path.abspath(source_path),
-        target=os.path.abspath(target_path),
+        source=_repo_path(source_path),
+        target=_repo_path(target_path),
         scale=scale,
         align=[[float(x) for x in row] for row in align],
         bones=bones,
@@ -634,6 +634,24 @@ def _quantise(obj):
     if isinstance(obj, (list, tuple)):
         return [_quantise(v) for v in obj]
     return obj
+
+
+def _repo_path(path):
+    """The path a map records: relative to the repo when the file lives inside it.
+
+    A map must not carry the absolute paths of the machine that built it - the same rig
+    is mapped on a phone and in Blender, and both write maps back into the repo - so the
+    recorded paths are repo-relative with forward slashes.
+    """
+    root = os.path.dirname(HERE)
+    full = os.path.abspath(path)
+    try:
+        rel = os.path.relpath(full, root)
+    except ValueError:            # a different drive on Windows: nothing relative to say
+        return full
+    if rel == os.pardir or rel.startswith(os.pardir + os.sep):
+        return full
+    return rel.replace(os.sep, "/")
 
 
 def load(path):
