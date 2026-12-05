@@ -57,18 +57,9 @@ def sample(path, frames):
     return poses, verts
 
 
-def main():
-    argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
-    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("old", help="reference .fbx")
-    ap.add_argument("new", help=".fbx to check against it")
-    ap.add_argument("--frames", type=int, default=5, help="frames to sample (default 5)")
-    ap.add_argument("--all-frames", action="store_true", help="sample every frame")
-    ap.add_argument("--tolerance", type=float, default=1e-6,
-                    help="largest allowed deviation in scene units (default 1e-6)")
-    args = ap.parse_args(argv)
-
-    a, b = describe(os.path.abspath(args.old)), describe(os.path.abspath(args.new))
+def compare(old, new, frames=5, all_frames=False, tolerance=1e-6):
+    """Print the report for two files and return 0 when they match, else 1."""
+    a, b = describe(os.path.abspath(old)), describe(os.path.abspath(new))
     problems = []
 
     if a["bones"] != b["bones"]:
@@ -85,22 +76,22 @@ def main():
     lo = max(a["frames"][0], b["frames"][0])
     hi = min(a["frames"][1], b["frames"][1])
     if hi < lo:
-        frames = []
-    elif args.all_frames:
-        frames = list(range(lo, hi + 1))
-    elif args.frames <= 1:
-        frames = [lo]
+        sampled = []
+    elif all_frames:
+        sampled = list(range(lo, hi + 1))
+    elif frames <= 1:
+        sampled = [lo]
     else:
-        frames = sorted({int(round(lo + (hi - lo) * i / (args.frames - 1)))
-                         for i in range(args.frames)})
+        sampled = sorted({int(round(lo + (hi - lo) * i / (frames - 1)))
+                          for i in range(frames)})
 
-    pa, va = sample(os.path.abspath(args.old), frames)
-    pb, vb = sample(os.path.abspath(args.new), frames)
+    pa, va = sample(os.path.abspath(old), sampled)
+    pb, vb = sample(os.path.abspath(new), sampled)
 
     bone_dev, bone_where = 0.0, "-"
     vert_dev, vert_where = 0.0, "-"
     shape_bad = {}                  # mesh -> (why, first frame it showed up)
-    for fr in frames:
+    for fr in sampled:
         for name, M in pa[fr].items():
             if name not in pb[fr]:
                 continue
@@ -122,9 +113,9 @@ def main():
     for mesh, (why, fr) in sorted(shape_bad.items()):
         problems.append(f"mesh {mesh} (frame {fr}): {why}")
 
-    if bone_dev > args.tolerance:
+    if bone_dev > tolerance:
         problems.append(f"bone deviation {bone_dev:.3g} at {bone_where}")
-    if vert_dev > args.tolerance:
+    if vert_dev > tolerance:
         problems.append(f"vertex deviation {vert_dev:.3g} at {vert_where}")
 
     print(f"old: {a['path']}")
@@ -132,15 +123,29 @@ def main():
     print(f"  {'bones':>7}  {len(a['bones']):>9}  {len(b['bones']):>9}")
     print(f"  {'meshes':>7}  {len(a['meshes']):>9}  {len(b['meshes']):>9}")
     print(f"  {'frames':>7}  {'%d-%d' % a['frames']:>9}  {'%d-%d' % b['frames']:>9}")
-    print(f"  {'sampled':>7}  {len(frames):>9}")
+    print(f"  {'sampled':>7}  {len(sampled):>9}")
     print(f"  max bone deviation   {bone_dev:.3e}  {bone_where}")
     print(f"  max vertex deviation {vert_dev:.3e}  {vert_where}")
     if problems:
         for p in problems:
             print(f"[compare] FAIL: {p}")
         return 1
-    print(f"[compare] PASS: same structure, deviations within {args.tolerance:g}")
+    print(f"[compare] PASS: same structure, deviations within {tolerance:g}")
     return 0
+
+
+def main():
+    argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("old", help="reference .fbx")
+    ap.add_argument("new", help=".fbx to check against it")
+    ap.add_argument("--frames", type=int, default=5, help="frames to sample (default 5)")
+    ap.add_argument("--all-frames", action="store_true", help="sample every frame")
+    ap.add_argument("--tolerance", type=float, default=1e-6,
+                    help="largest allowed deviation in scene units (default 1e-6)")
+    args = ap.parse_args(argv)
+    return compare(args.old, args.new, frames=args.frames, all_frames=args.all_frames,
+                   tolerance=args.tolerance)
 
 
 if __name__ == "__main__":
