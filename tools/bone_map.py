@@ -112,8 +112,25 @@ def _is_container(g, i):
     return (g.names[i] or "") in HIDDEN_ROOTS
 
 
-def _structural_check(assign, s_nodes, t_bones, s_parent_of, depth_of_bone):
-    """A child joint must land on a bone below its parent joint, or a limb was crossed.
+def _is_tip(g, i):
+    """A bone-end marker an exporter appends (`6_end`, `6_end_end`, `24_end_end_end`):
+    its name is its parent's name plus one or more `_end`. Not a joint, so it must not
+    take a joint slot (markers chain, so being a leaf is not required)."""
+    name = g.names[i] or ""
+    p = g.parent.get(i)
+    if p is None:
+        return False
+    pn = g.names[p] or ""
+    if not pn or not name.startswith(pn):
+        return False
+    rest = name[len(pn):]
+    return rest != "" and rest.replace("_end", "") == ""
+
+
+def _structural_check(assign, s_nodes, t_bones, s_parent_of, depth_of_bone,
+                      t_parent_of=None):
+    """A child joint must land on a bone that descends from its parent's bone, or a limb
+    was crossed. Depth alone is not enough: two limbs of equal depth can swap.
     Returns the set of row indices that break the rule."""
     bad = set()
     row = {n: r for r, n in enumerate(s_nodes)}
@@ -129,7 +146,16 @@ def _structural_check(assign, s_nodes, t_bones, s_parent_of, depth_of_bone):
         rc = assign[row[p]]
         if rc < 0:
             continue
-        if depth_of_bone[t_bones[c]] <= depth_of_bone[t_bones[rc]]:
+        tb, tpb = t_bones[c], t_bones[rc]
+        if t_parent_of is None:
+            if depth_of_bone[tb] <= depth_of_bone[tpb]:
+                bad.add(r)
+            continue
+        anc, q = set(), t_parent_of.get(tb)
+        while q is not None:
+            anc.add(q)
+            q = t_parent_of.get(q)
+        if tpb not in anc:
             bad.add(r)
     return bad
 
@@ -339,6 +365,82 @@ def _ancestors(g, node):
     return out
 
 
+def _forced(cost, r, c):
+    """Cheapest option for both sides: a high cost is then just a shape difference
+    between two separately posed rigs, not evidence of a doubtful limb."""
+    return int(np.argmin(cost[r])) == c and int(np.argmin(cost[:, c])) == r
+
+
+def _name_seed(s_nodes, s_names, t_bones):
+    """Pair by joint number where both sides number joints the same way (`7` <->
+    `joint_07`). Only a starting point for the structural repair: bones with an
+    ambiguous or foreign numbering stay unmatched here and the solver places them."""
+    by_key = {}
+    for r, si in enumerate(s_nodes):
+        k = _name_key(s_names[si])
+        if k is not None:
+            by_key.setdefault(k, []).append(r)
+    out = [-1] * len(s_nodes)
+    used = set()
+    for c, b in enumerate(t_bones):
+        rows = by_key.get(_name_key(b)) or []
+        if len(rows) != 1:                    # missing or duplicated number: not a hint
+            continue
+        r = rows[0]
+        if r in used:
+            continue
+        out[r] = c
+        used.add(r)
+    return out
+
+
+def _solve_structured(cost, assign, s_nodes, t_bones, s_parent_of, depth_of_bone,
+                      t_parent_of=None, seed=None, rounds=60):
+    """Repair crossed limbs by swapping joints, not by dropping them.
+
+    Two arms of equal depth can trade places when their shapes are near-identical, which
+    costs nothing to the assignment but puts a joint on the wrong branch. Swapping two
+    assigned joints keeps the solution a permutation and lets the joint that belongs on
+    a bone trade places with the one that landed there. Only pairs still crossed after
+    the search are left unmapped.
+    """
+    n = len(s_nodes)
+
+    def score(a):
+        bad = _structural_check(a, s_nodes, t_bones, s_parent_of, depth_of_bone,
+                                t_parent_of)
+        total = sum(cost[r, c] for r, c in enumerate(a) if c >= 0)
+        return (len(bad), total), bad
+
+    starts = [list(assign)]
+    if seed is not None and sum(1 for c in seed if c >= 0) == n:
+        starts.append(list(seed))
+    best, bad = None, None
+    for s in starts:
+        sc, bd = score(s)
+        if best is None or sc < best:
+            best, bad, assign = sc, bd, s
+    for _ in range(rounds):
+        if not bad:
+            break
+        improved = False
+        for r1 in range(n):
+            for r2 in range(r1 + 1, n):
+                if assign[r1] < 0 or assign[r2] < 0:
+                    continue
+                assign[r1], assign[r2] = assign[r2], assign[r1]
+                cand, cand_bad = score(assign)
+                if cand < best:
+                    best, bad, improved = cand, cand_bad, True
+                else:
+                    assign[r1], assign[r2] = assign[r2], assign[r1]
+        if not improved:
+            break
+    for r in bad:
+        assign[r] = -1
+    return assign
+
+
 def _solve(s_sig, s_nodes, t_sig, t_nodes):
     """Cost matrix + assignment for one candidate alignment."""
     cost = np.zeros((len(s_nodes), len(t_nodes)))
@@ -367,7 +469,7 @@ def build_map(source_path, target_path):
         raise SystemExit(f"source {source_path}: no joints found")
     # Containers must not compete for a joint slot, or an extra node shifts a limb chain.
     raw = _expand_to_rig(src, raw)
-    s_joints = [i for i in raw if not _is_container(src, i)]
+    s_joints = [i for i in raw if not _is_container(src, i) and not _is_tip(src, i)]
     if not s_joints:
         raise SystemExit(f"source {source_path}: only container nodes found")
 
@@ -395,15 +497,35 @@ def build_map(source_path, target_path):
             best = (total, rot, sw, sig, cost, assign)
     _, align, s_aligned, s_sig, cost, assign = best
     depth_of_bone = {t_bones[c]: t_sig[tj]["depth"] for c, tj in enumerate(t_joints)}
-    for r in _structural_check(assign, s_joints, t_bones, src.parent, depth_of_bone):
-        assign[r] = -1          # a crossed limb is worse than an unmapped bone
+    t_parent_name = {}
+    for i in t_joints:
+        p = tgt.parent.get(i)
+        while p is not None and (tgt.names[p] or "") not in FIGHTER_JOINTS:
+            p = tgt.parent.get(p)
+        t_parent_name[tgt.names[i]] = tgt.names[p] if p is not None else None
+    seed = _name_seed(s_joints, src.names, t_bones)
+
+    # A numbering that pairs every joint by name *and* forms a clean tree map is a real
+    # correspondence rather than a coincidence, so those pairs are held past MAX_COST: a
+    # character with different limb proportions still has the fighter's skeleton, and its
+    # high shape cost is proportion, not a different rig. A foreign numbering (missing,
+    # duplicated or arbitrarily permuted joint numbers) never passes that test, so there it
+    # neither steers the solve nor escapes the cap.
+    seed_ok = (len(seed) == len(s_joints) and all(c >= 0 for c in seed)
+               and len(set(seed)) == len(seed)
+               and not _structural_check(seed, s_joints, t_bones, src.parent, depth_of_bone,
+                                         t_parent_name))
+    assign = _solve_structured(cost, assign, s_joints, t_bones, src.parent, depth_of_bone,
+                               t_parent_name, seed=seed if seed_ok else None)
+    trusted = {r: c for r, c in enumerate(seed)} if seed_ok else {}
 
     bones = {}
     unmapped = []
     scale_samples = []
     for r, si in enumerate(s_joints):
         c = assign[r]
-        if c < 0 or cost[r, c] > MAX_COST:
+        if c < 0 or (cost[r, c] > MAX_COST and not _forced(cost, r, c)
+                     and trusted.get(r) != c):
             continue
         bone = t_bones[c]
         alt = min((cost[r, k] for k in range(len(t_joints)) if k != c), default=None)
