@@ -7,8 +7,9 @@ work/out/fbx_before_rounded_maps/
 # extracted from adorabat_animation.zip
 work/clips/
 
-# rebuilt by tools/map_folder.py, on the phone or here
-work/maps/
+# work/maps/<clip>.json are tracked: the committed animations are baked from them.
+# mapping.json is only a duplicate of one of them, rewritten on every run.
+work/maps/mapping.json
 
 # preview stills and GIFs made from the FBX
 work/previews/
