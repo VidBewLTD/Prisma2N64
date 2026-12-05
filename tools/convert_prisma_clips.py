@@ -5,7 +5,14 @@ Run inside Blender with the exported Adorabat scene open:
   blender -b work/Adorabat/model.blend --python tools/convert_prisma_clips.py -- \
       --clips "C:/Users/Bluey/Downloads/adorabat_animation" \
       --out   "C:/Users/Bluey/Downloads/PrismaToN64/work/out" \
-      --export-dir "C:/Users/Bluey/Downloads/PrismaToN64/work/Adorabat"
+      --export-dir "C:/Users/Bluey/Downloads/PrismaToN64/work/Adorabat" \
+      --fbx-dir "C:/Users/Bluey/Downloads/PrismaToN64/work/out/fbx"
+
+Each clip is matched onto the fighter rig by tools/bone_map.py (geometry + topology,
+not joint names or order) and baked in world space, so clips from a rig that does not
+match the original Adorabat export still convert. The map is built from the first clip
+and written to <out>/mapping.json; pass --map to reuse a vetted one, or --retarget
+local for the original Adorabat-only path.
 
 Each clip's motion flags normally have to match the action that will play it.
 Clips whose stem names an existing action (appear1, appear2, css, ...) take that
@@ -102,6 +109,11 @@ def main():
     ap.add_argument("--default-flags", default="0x00000000")
     ap.add_argument("--fps", type=int, default=60)
     ap.add_argument("--no-verify", action="store_true")
+    ap.add_argument("--fbx-dir", help="also bake each clip to <dir>/<clip>.fbx")
+    ap.add_argument("--map", help="bone map JSON from bone_map.py (default: auto-build)")
+    ap.add_argument("--map-source", help="clip used to build the bone map (default: first clip)")
+    ap.add_argument("--target-model", help="fighter model.gltf (default: <export-dir>/model.gltf)")
+    ap.add_argument("--retarget", choices=("world", "local"), default="world")
     args = ap.parse_args(argv)
 
     global PR_RETARGETER
@@ -112,10 +124,31 @@ def main():
     mapping = json.load(open(args.mapping, encoding="utf-8")) if args.mapping else {}
     default_flags = int(args.default_flags, 16)
 
-    PR_RETARGETER = PR.Retargeter(export_dir, fps=args.fps)
-
     clips = sorted(glob.glob(os.path.join(args.clips, "*.gltf")) +
                    glob.glob(os.path.join(args.clips, "*.glb")))
+
+    bone_map_obj = None
+    if args.retarget == "world":
+        if args.map:
+            bone_map_obj = json.load(open(args.map, encoding="utf-8"))
+        else:
+            source = args.map_source or (clips[0] if clips else None)
+            if source is None:
+                raise SystemExit(f"no clips in {args.clips}")
+            target = args.target_model or os.path.join(export_dir, "model.gltf")
+            bone_map_obj = PR.BM.build_map(source, target)
+            with open(os.path.join(out_dir, "mapping.json"), "w", encoding="utf-8") as fh:
+                json.dump(bone_map_obj, fh, indent=1)
+            mapped = sum(1 for v in bone_map_obj["bones"].values()
+                         if v and v.get("node") is not None and not v.get("hidden"))
+            print(f"[convert] bone map from {os.path.basename(source)}: {mapped}/25 joints, "
+                  f"scale {bone_map_obj['scale']:.4f} -> {os.path.join(out_dir, 'mapping.json')}")
+            if bone_map_obj["unmapped"]:
+                print(f"[convert] WARNING unmapped fighter joints: "
+                      f"{', '.join(bone_map_obj['unmapped'])}")
+
+    PR_RETARGETER = PR.Retargeter(export_dir, fps=args.fps, mapping=bone_map_obj)
+
     rows = []
     for path in clips:
         stem = os.path.splitext(os.path.basename(path))[0]
@@ -135,9 +168,17 @@ def main():
             err, bad = PR_RETARGETER.verify(act, intended)
         out = os.path.join(out_dir, stem + ".bin")
         written, frames, size = PR.AS.save_bin(act, out, export_dir, flags, loop=loop)
+        fbx = None
+        if args.fbx_dir:
+            fbx = os.path.join(os.path.normpath(os.path.abspath(args.fbx_dir)), stem + ".fbx")
+            try:
+                PR_RETARGETER.export_fbx(act, fbx, nframes)
+            except SystemExit as exc:
+                print(f"[convert] {stem}: FBX export failed: {exc}")
+                fbx = None
         row = dict(clip=stem, source=path, out=out, target=target, action=act.name,
                    frames=nframes, flags=f"0x{flags:08X}", play_flags=f"0x{written:08X}",
-                   loop=bool(loop), bytes=size, saved_frames=frames,
+                   loop=bool(loop), bytes=size, saved_frames=frames, fbx=fbx,
                    verify=None if err is None else round(float(err), 8))
         rows.append(row)
         print(f"[convert] {stem:16} -> {os.path.basename(out):22} "
