@@ -1,2 +1,5 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# Binary assets: keep git from touching line endings inside them
+*.fbx binary

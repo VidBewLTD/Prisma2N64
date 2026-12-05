@@ -1,0 +1,18 @@
+# The converted animations under work/out are tracked: they are what this repo produces.
+# Everything else the pipeline generates is rebuilt from sources, so it stays out of git.
+
+# one-off copy of the FBX from before the maps were rounded
+work/out/fbx_before_rounded_maps/
+
+# extracted from adorabat_animation.zip
+work/clips/
+
+# rebuilt by tools/map_folder.py, on the phone or here
+work/maps/
+
+# preview stills and GIFs made from the FBX
+work/previews/
+
+# python bytecode
+__pycache__/
+*.pyc
