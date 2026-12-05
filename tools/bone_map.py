@@ -55,6 +55,11 @@ W_POS = 0.3
 NAME_BONUS = 1.5
 MAX_COST = 4.5          # pairs worse than this are left unmapped
 
+# Decimals kept in a finished map. The same rig mapped under two numpy builds (a phone and
+# Blender) agrees to about 14 digits, and that residue is enough to change how the FBX
+# exporter reduces keyframes, so the stored numbers are rounded to where both agree.
+MAP_DECIMALS = 6
+
 
 # ------------------------------------------------------------------ rig reading
 def joint_candidates(g):
@@ -609,7 +614,7 @@ def build_map(source_path, target_path):
                 bones[name]["rest_local"] = [[float(x) for x in row] for row in loc]
 
     scale = float(np.median(scale_samples)) if scale_samples else 1.0
-    return dict(
+    return _quantise(dict(
         version=1,
         source=os.path.abspath(source_path),
         target=os.path.abspath(target_path),
@@ -617,7 +622,18 @@ def build_map(source_path, target_path):
         align=[[float(x) for x in row] for row in align],
         bones=bones,
         unmapped=unmapped,
-    )
+    ))
+
+
+def _quantise(obj):
+    """Round every number in a map so the same rig yields the same map everywhere."""
+    if isinstance(obj, float):
+        return round(obj, MAP_DECIMALS)
+    if isinstance(obj, dict):
+        return {k: _quantise(v) for k, v in obj.items()}
+    if isinstance(obj, (list, tuple)):
+        return [_quantise(v) for v in obj]
+    return obj
 
 
 def load(path):
