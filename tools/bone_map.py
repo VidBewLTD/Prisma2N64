@@ -365,12 +365,6 @@ def _ancestors(g, node):
     return out
 
 
-def _forced(cost, r, c):
-    """Cheapest option for both sides: a high cost is then just a shape difference
-    between two separately posed rigs, not evidence of a doubtful limb."""
-    return int(np.argmin(cost[r])) == c and int(np.argmin(cost[:, c])) == r
-
-
 def _name_seed(s_nodes, s_names, t_bones):
     """Pair by joint number where both sides number joints the same way (`7` <->
     `joint_07`). Only a starting point for the structural repair: bones with an
@@ -394,6 +388,21 @@ def _name_seed(s_nodes, s_names, t_bones):
     return out
 
 
+def _complete_seed(seed, cost):
+    """Named joints keep their bone and the rest take the cheapest bone still free, so a
+    numbering that names only some of the joints still anchors the ones it does name."""
+    out = list(seed)
+    used = {c for c in out if c >= 0}
+    rows = [r for r, c in enumerate(out) if c < 0]
+    cols = [c for c in range(cost.shape[1]) if c not in used]
+    if rows and cols:
+        sub = np.asarray(cost, float)[np.ix_(rows, cols)]
+        pick = hungarian(sub)
+        for i, r in enumerate(rows):
+            out[r] = cols[pick[i]] if pick[i] >= 0 else -1
+    return out
+
+
 def _solve_structured(cost, assign, s_nodes, t_bones, s_parent_of, depth_of_bone,
                       t_parent_of=None, seed=None, rounds=60):
     """Repair crossed limbs by swapping joints, not by dropping them.
@@ -413,8 +422,8 @@ def _solve_structured(cost, assign, s_nodes, t_bones, s_parent_of, depth_of_bone
         return (len(bad), total), bad
 
     starts = [list(assign)]
-    if seed is not None and sum(1 for c in seed if c >= 0) == n:
-        starts.append(list(seed))
+    if seed is not None and any(c >= 0 for c in seed):
+        starts.append(_complete_seed(seed, cost))
     best, bad = None, None
     for s in starts:
         sc, bd = score(s)
@@ -439,6 +448,31 @@ def _solve_structured(cost, assign, s_nodes, t_bones, s_parent_of, depth_of_bone
     for r in bad:
         assign[r] = -1
     return assign
+
+
+def _consistent_pairs(seed, s_nodes, t_bones, s_parent_of, depth_of_bone, t_parent_of):
+    """The name pairs that do not contradict the skeleton.
+
+    A pair sitting on the wrong branch is dropped and the rest are re-checked, so a numbering
+    that is merely incomplete keeps every pair it can vouch for, while a permuted one loses
+    the pairs that disagree and keeps nothing worth trusting.
+    """
+    out = list(seed)
+    claims = {}
+    for c in out:
+        if c >= 0:
+            claims[c] = claims.get(c, 0) + 1
+    for r, c in enumerate(out):
+        if c >= 0 and claims[c] > 1:          # one bone cannot be two joints
+            out[r] = -1
+    for _ in range(len(out)):
+        bad = _structural_check(out, s_nodes, t_bones, s_parent_of, depth_of_bone,
+                                t_parent_of)
+        if not bad:
+            break
+        for r in bad:
+            out[r] = -1
+    return {r: c for r, c in enumerate(out) if c >= 0}
 
 
 def _solve(s_sig, s_nodes, t_sig, t_nodes, names=True):
@@ -491,8 +525,8 @@ def build_map(source_path, target_path):
     # permuted numbering pairs each joint with a bone on another branch, and its bonus then
     # pulls the solve toward the wrong limb, so that rig is matched on shape alone. An
     # incomplete but consistent numbering (some joints unnamed) still earns its bonus.
-    names_ok = not _structural_check(seed, s_joints, t_bones, src.parent, depth_of_bone,
-                                     t_parent_name)
+    keep = _consistent_pairs(seed, s_joints, t_bones, src.parent, depth_of_bone, t_parent_name)
+    names_ok = len(keep) == sum(1 for c in seed if c >= 0)
 
     # Candidate alignments: none, one derived from matching names, and PCA axes.
     cands = [np.eye(3)]
@@ -513,24 +547,22 @@ def build_map(source_path, target_path):
             best = (total, rot, sw, sig, cost, assign)
     _, align, s_aligned, s_sig, cost, assign = best
 
-    # A numbering that pairs every joint by name *and* forms a clean tree map is a real
-    # correspondence rather than a coincidence, so those pairs are held past MAX_COST: a
-    # character with different limb proportions still has the fighter's skeleton, and its
-    # high shape cost is proportion, not a different rig. A foreign numbering never passes
-    # that test, so there it neither steers the solve nor escapes the cap.
-    seed_ok = (names_ok and len(seed) == len(s_joints) and all(c >= 0 for c in seed)
-               and len(set(seed)) == len(seed))
+    # A numbering that agrees with the skeleton is a real correspondence rather than a
+    # coincidence, so its pairs are held past MAX_COST: a character with different limb
+    # proportions still has the fighter's skeleton, and its high shape cost is proportion,
+    # not a different rig. The pairs themselves earn that, so a partial numbering keeps the
+    # exemption for the joints it does name; a permuted one earns nothing and never escapes
+    # the cap.
+    trusted = keep if names_ok else {}
     assign = _solve_structured(cost, assign, s_joints, t_bones, src.parent, depth_of_bone,
                                t_parent_name, seed=seed if names_ok else None)
-    trusted = {r: c for r, c in enumerate(seed)} if seed_ok else {}
 
     bones = {}
     unmapped = []
     scale_samples = []
     for r, si in enumerate(s_joints):
         c = assign[r]
-        if c < 0 or (cost[r, c] > MAX_COST and not _forced(cost, r, c)
-                     and trusted.get(r) != c):
+        if c < 0 or (cost[r, c] > MAX_COST and trusted.get(r) != c):
             continue
         bone = t_bones[c]
         alt = min((cost[r, k] for k in range(len(t_joints)) if k != c), default=None)
