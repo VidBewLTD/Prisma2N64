@@ -1,0 +1,2632 @@
+{
+ "costumes": 1,
+ "joints": [
+  {
+   "index": 0,
+   "parent": null,
+   "depth": 0
+  },
+  {
+   "index": 1,
+   "parent": 0,
+   "depth": 1
+  },
+  {
+   "index": 2,
+   "parent": 1,
+   "depth": 2
+  },
+  {
+   "index": 3,
+   "parent": 2,
+   "depth": 3
+  },
+  {
+   "index": 4,
+   "parent": 3,
+   "depth": 4
+  },
+  {
+   "index": 5,
+   "parent": 4,
+   "depth": 5
+  },
+  {
+   "index": 6,
+   "parent": 5,
+   "depth": 6
+  },
+  {
+   "index": 7,
+   "parent": 2,
+   "depth": 3
+  },
+  {
+   "index": 8,
+   "parent": 7,
+   "depth": 4
+  },
+  {
+   "index": 9,
+   "parent": 2,
+   "depth": 3
+  },
+  {
+   "index": 10,
+   "parent": 9,
+   "depth": 4
+  },
+  {
+   "index": 11,
+   "parent": 10,
+   "depth": 5
+  },
+  {
+   "index": 12,
+   "parent": 11,
+   "depth": 6
+  },
+  {
+   "index": 13,
+   "parent": 12,
+   "depth": 7
+  },
+  {
+   "index": 14,
+   "parent": 1,
+   "depth": 2
+  },
+  {
+   "index": 15,
+   "parent": 14,
+   "depth": 3
+  },
+  {
+   "index": 16,
+   "parent": 15,
+   "depth": 4
+  },
+  {
+   "index": 17,
+   "parent": 16,
+   "depth": 5
+  },
+  {
+   "index": 18,
+   "parent": 17,
+   "depth": 6
+  },
+  {
+   "index": 19,
+   "parent": 1,
+   "depth": 2
+  },
+  {
+   "index": 20,
+   "parent": 19,
+   "depth": 3
+  },
+  {
+   "index": 21,
+   "parent": 20,
+   "depth": 4
+  },
+  {
+   "index": 22,
+   "parent": 21,
+   "depth": 5
+  },
+  {
+   "index": 23,
+   "parent": 22,
+   "depth": 6
+  },
+  {
+   "index": 24,
+   "parent": 0,
+   "depth": 1
+  }
+ ],
+ "materials": {
+  "mat_000": {
+   "kind": "mobj",
+   "images": [
+    "textures/mat_000.png"
+   ],
+   "palettes": [
+    "textures/mat_000.png",
+    "textures/mat_000_pal1.png",
+    "textures/mat_000_pal2.png",
+    "textures/mat_000_pal3.png",
+    "textures/mat_000_pal4.png"
+   ],
+   "costumes": [
+    "textures/mat_000.png"
+   ],
+   "costume_map": [
+    [
+     0,
+     0
+    ]
+   ],
+   "size": [
+    32,
+    24
+   ],
+   "tile_size": [
+    64,
+    24
+   ],
+   "fmt": 2,
+   "siz": 0,
+   "format": "CI4",
+   "wrap": {
+    "s": "mirror",
+    "t": "clamp",
+    "mask_s": 5,
+    "mask_t": 5
+   },
+   "state": [
+    [
+     "D9FDF9FF",
+     "00020400"
+    ],
+    [
+     "E3001001",
+     "00008000"
+    ],
+    [
+     "FC127E05",
+     "FF17F3FF"
+    ]
+   ],
+   "palette_colors": 16,
+   "mobj": 160,
+   "flags": 4,
+   "mobj_fmt": 2,
+   "mobj_siz": 2,
+   "image_source": "inline",
+   "palette_source": "list",
+   "image_addrs": [
+    26096
+   ],
+   "palette_addrs": [
+    26056,
+    25896,
+    25936,
+    25976,
+    26016
+   ],
+   "opaque_texels": true
+  },
+  "mat_001": {
+   "kind": "mobj",
+   "images": [],
+   "palettes": [],
+   "costumes": [],
+   "costume_map": [
+    [
+     0,
+     0
+    ]
+   ],
+   "untextured": true,
+   "mobj": 400,
+   "flags": 512,
+   "state": [
+    [
+     "D9FDF9FF",
+     "00020400"
+    ],
+    [
+     "FC327E05",
+     "FF17FDFF"
+    ]
+   ],
+   "costume_colors": [
+    {
+     "prim": "FF0000FF"
+    }
+   ],
+   "color": [
+    255,
+    0,
+    0,
+    255
+   ]
+  },
+  "mat_002": {
+   "kind": "prim",
+   "images": [],
+   "palettes": [],
+   "costumes": [],
+   "costume_map": [],
+   "color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "state": [
+    [
+     "D9FDF9FF",
+     "00020400"
+    ],
+    [
+     "FCFFFE05",
+     "FF167DFF"
+    ]
+   ]
+  },
+  "mat_003": {
+   "kind": "mobj",
+   "images": [
+    "textures/mat_003.png",
+    "textures/mat_003_img1.png",
+    "textures/mat_003_img2.png",
+    "textures/mat_003_img3.png"
+   ],
+   "palettes": [
+    "textures/mat_003.png"
+   ],
+   "costumes": [
+    "textures/mat_003.png"
+   ],
+   "costume_map": [
+    [
+     0,
+     0
+    ]
+   ],
+   "size": [
+    32,
+    32
+   ],
+   "tile_size": [
+    64,
+    32
+   ],
+   "fmt": 2,
+   "siz": 0,
+   "format": "CI4",
+   "wrap": {
+    "s": "mirror",
+    "t": "clamp",
+    "mask_s": 5,
+    "mask_t": 5,
+    "clamp_s": 2.0
+   },
+   "state": [
+    [
+     "D9FDF9FF",
+     "00020400"
+    ],
+    [
+     "DB0A0018",
+     "8C666600"
+    ],
+    [
+     "DB0A001C",
+     "8C666600"
+    ],
+    [
+     "E3001001",
+     "00008000"
+    ],
+    [
+     "FC127E05",
+     "FF17F3FF"
+    ]
+   ],
+   "palette_colors": 16,
+   "mobj": 520,
+   "flags": 1,
+   "mobj_fmt": 2,
+   "mobj_siz": 2,
+   "image_source": "list",
+   "palette_source": "inline",
+   "image_addrs": [
+    28568,
+    28008,
+    26528,
+    27088
+   ],
+   "palette_addrs": [
+    28528
+   ],
+   "opaque_texels": true
+  },
+  "mat_004": {
+   "kind": "mobj",
+   "images": [
+    "textures/mat_004.png"
+   ],
+   "palettes": [
+    "textures/mat_004.png",
+    "textures/mat_004_pal1.png",
+    "textures/mat_004_pal2.png",
+    "textures/mat_004_pal3.png",
+    "textures/mat_004_pal4.png"
+   ],
+   "costumes": [
+    "textures/mat_004.png"
+   ],
+   "costume_map": [
+    [
+     0,
+     0
+    ]
+   ],
+   "size": [
+    16,
+    24
+   ],
+   "tile_size": [
+    32,
+    24
+   ],
+   "fmt": 2,
+   "siz": 0,
+   "format": "CI4",
+   "wrap": {
+    "s": "mirror",
+    "t": "clamp",
+    "mask_s": 4,
+    "mask_t": 5,
+    "clamp_s": 2.0
+   },
+   "state": [
+    [
+     "D9FDF9FF",
+     "00020400"
+    ],
+    [
+     "E3001001",
+     "00008000"
+    ],
+    [
+     "FC127E05",
+     "FF17F3FF"
+    ]
+   ],
+   "palette_colors": 16,
+   "mobj": 640,
+   "flags": 4,
+   "mobj_fmt": 2,
+   "mobj_siz": 2,
+   "image_source": "inline",
+   "palette_source": "list",
+   "image_addrs": [
+    27768
+   ],
+   "palette_addrs": [
+    26056,
+    27608,
+    27648,
+    27688,
+    27728
+   ],
+   "opaque_texels": true
+  },
+  "mat_005": {
+   "kind": "mobj",
+   "images": [],
+   "palettes": [],
+   "costumes": [],
+   "costume_map": [
+    [
+     0,
+     0
+    ]
+   ],
+   "untextured": true,
+   "mobj": 760,
+   "flags": 512,
+   "state": [
+    [
+     "D9FDF9FF",
+     "00020400"
+    ],
+    [
+     "E3001001",
+     "00000000"
+    ],
+    [
+     "FC327E05",
+     "FF17FDFF"
+    ]
+   ],
+   "costume_colors": [
+    {
+     "prim": "FF0000FF"
+    }
+   ],
+   "color": [
+    255,
+    0,
+    0,
+    255
+   ]
+  },
+  "mat_006": {
+   "kind": "prim",
+   "images": [],
+   "palettes": [],
+   "costumes": [],
+   "costume_map": [],
+   "color": [
+    125,
+    41,
+    0,
+    255
+   ],
+   "state": [
+    [
+     "D9FDF9FF",
+     "00020400"
+    ],
+    [
+     "E3001001",
+     "00000000"
+    ],
+    [
+     "FA000000",
+     "7D2900FF"
+    ],
+    [
+     "FC327E05",
+     "FF17F7FF"
+    ]
+   ]
+  },
+  "mat_007": {
+   "kind": "prim",
+   "images": [],
+   "palettes": [],
+   "costumes": [],
+   "costume_map": [],
+   "color": [
+    255,
+    225,
+    153,
+    255
+   ],
+   "state": [
+    [
+     "D9FDF9FF",
+     "00020400"
+    ],
+    [
+     "DB0A0018",
+     "8C666600"
+    ],
+    [
+     "DB0A001C",
+     "8C666600"
+    ],
+    [
+     "E3001001",
+     "00000000"
+    ],
+    [
+     "FA000000",
+     "FFE199FF"
+    ],
+    [
+     "FC327E05",
+     "FF17F7FF"
+    ]
+   ]
+  },
+  "mat_008": {
+   "kind": "mobj",
+   "images": [],
+   "palettes": [],
+   "costumes": [],
+   "costume_map": [
+    [
+     0,
+     0
+    ]
+   ],
+   "untextured": true,
+   "mobj": 1360,
+   "flags": 512,
+   "state": [
+    [
+     "D9FDF9FF",
+     "00020400"
+    ],
+    [
+     "FC327E05",
+     "FF17FDFF"
+    ]
+   ],
+   "costume_colors": [
+    {
+     "prim": "0000F7FF"
+    }
+   ],
+   "color": [
+    0,
+    0,
+    247,
+    255
+   ]
+  },
+  "mat_009": {
+   "kind": "mobj",
+   "images": [],
+   "palettes": [],
+   "costumes": [],
+   "costume_map": [
+    [
+     0,
+     0
+    ]
+   ],
+   "untextured": true,
+   "mobj": 1120,
+   "flags": 12288,
+   "state": [
+    [
+     "D9FDF9FF",
+     "00020400"
+    ],
+    [
+     "FCFFFE05",
+     "FF167DFF"
+    ]
+   ],
+   "costume_colors": [
+    {
+     "light1": "83271400",
+     "light2": "240F1100"
+    }
+   ],
+   "color": [
+    255,
+    255,
+    255,
+    255
+   ]
+  }
+ },
+ "objects": {
+  "hi_j02": {
+   "joint": 2,
+   "triangles": 36,
+   "draw_order": [
+    "mat_000"
+   ],
+   "detail": "hi"
+  },
+  "hi_j04": {
+   "joint": 4,
+   "triangles": 12,
+   "draw_order": [
+    "mat_001"
+   ],
+   "detail": "hi"
+  },
+  "hi_j05": {
+   "joint": 5,
+   "triangles": 8,
+   "draw_order": [
+    "mat_001"
+   ],
+   "detail": "hi"
+  },
+  "hi_j06": {
+   "joint": 6,
+   "triangles": 28,
+   "draw_order": [
+    "mat_002"
+   ],
+   "detail": "hi"
+  },
+  "hi_j08": {
+   "joint": 8,
+   "triangles": 92,
+   "draw_order": [
+    "mat_003",
+    "mat_004",
+    "mat_005",
+    "mat_006",
+    "mat_007"
+   ],
+   "detail": "hi"
+  },
+  "hi_j10": {
+   "joint": 10,
+   "triangles": 12,
+   "draw_order": [
+    "mat_001"
+   ],
+   "detail": "hi"
+  },
+  "hi_j11": {
+   "joint": 11,
+   "triangles": 8,
+   "draw_order": [
+    "mat_001"
+   ],
+   "detail": "hi"
+  },
+  "hi_j12": {
+   "joint": 12,
+   "triangles": 28,
+   "draw_order": [
+    "mat_002"
+   ],
+   "detail": "hi"
+  },
+  "hi_j15": {
+   "joint": 15,
+   "triangles": 15,
+   "draw_order": [
+    "mat_008"
+   ],
+   "detail": "hi"
+  },
+  "hi_j16": {
+   "joint": 16,
+   "triangles": 15,
+   "draw_order": [
+    "mat_008"
+   ],
+   "detail": "hi"
+  },
+  "hi_j18": {
+   "joint": 18,
+   "triangles": 18,
+   "draw_order": [
+    "mat_009"
+   ],
+   "detail": "hi"
+  },
+  "hi_j20": {
+   "joint": 20,
+   "triangles": 15,
+   "draw_order": [
+    "mat_008"
+   ],
+   "detail": "hi"
+  },
+  "hi_j21": {
+   "joint": 21,
+   "triangles": 15,
+   "draw_order": [
+    "mat_008"
+   ],
+   "detail": "hi"
+  },
+  "hi_j23": {
+   "joint": 23,
+   "triangles": 18,
+   "draw_order": [
+    "mat_009"
+   ],
+   "detail": "hi"
+  }
+ },
+ "model_parts": [],
+ "expressions": [],
+ "attributes_offset": 1064,
+ "character_sha1": "b09fb939c21fc8439918e4f6998cd8144b7e3f5b",
+ "tex_flip_v": true,
+ "tex_layout": 2,
+ "fighter_files": {
+  "main": "fighter/main.bin",
+  "char": "fighter/character.bin",
+  "main_int_head": 276,
+  "main_ext_head": 0,
+  "char_int_head": 8,
+  "char_ext": {
+   "22308": 29976,
+   "22356": 29992,
+   "23364": 30064,
+   "23412": 30088
+  }
+ },
+ "root_joints": [
+  "TransN",
+  "XRotN",
+  "YRotN"
+ ],
+ "fighter_animations": {
+  "CapturePulled | EggLayPulled": {
+   "gltf": "anim000",
+   "frames": 4,
+   "flags": "80000000",
+   "loop": false,
+   "actions": [
+    "CapturePulled",
+    "EggLayPulled"
+   ],
+   "flags_guessed": false,
+   "source": "ROM file 0x235",
+   "joints": [
+    "XRotN",
+    "joint_00",
+    "joint_01",
+    "joint_02",
+    "joint_03",
+    "joint_04",
+    "joint_05",
+    "joint_06",
+    "joint_07",
+    "joint_08",
+    "joint_09",
+    "joint_10",
+    "joint_11",
+    "joint_12",
+    "joint_13",
+    "joint_14",
+    "joint_15",
+    "joint_16",
+    "joint_17",
+    "joint_18",
+    "joint_19",
+    "joint_20",
+    "joint_21",
+    "joint_22",
+    "joint_23"
+   ],
+   "keys": {
+    "XRotN": {
+     "rotation": [],
+     "location": [
+      0,
+      3
+     ],
+     "scale": []
+    },
+    "joint_00": {
+     "rotation": [
+      0,
+      3
+     ],
+     "location": [
+      0,
+      3
+     ],
+     "scale": []
+    },
+    "joint_01": {
+     "rotation": [
+      0,
+      3
+     ],
+     "location": [],
+     "scale": []
+    },
+    "joint_02": {
+     "rotation": [
+      0,
+      3
+     ],
+     "location": [
+      0,
+      3
+     ],
+     "scale": []
+    },
+    "joint_04": {
+     "rotation": [
+      0,
+      2,
+      3
+     ],
+     "location": [],
+     "scale": []
+    },
+    "joint_05": {
+     "rotation": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "location": [],
+     "scale": []
+    },
+    "joint_07": {
+     "rotation": [
+      0,
+      3
+     ],
+     "location": [
+      0,
+      3
+     ],
+     "scale": []
+    },
+    "joint_08": {
+     "rotation": [
+      0,
+      3
+     ],
+     "location": [],
+     "scale": []
+    },
+    "joint_10": {
+     "rotation": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "location": [],
+     "scale": []
+    },
+    "joint_11": {
+     "rotation": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "location": [],
+     "scale": []
+    },
+    "joint_12": {
+     "rotation": [
+      0,
+      3
+     ],
+     "location": [],
+     "scale": []
+    },
+    "joint_13": {
+     "rotation": [
+      0,
+      3
+     ],
+     "location": [],
+     "scale": []
+    },
+    "joint_15": {
+     "rotation": [
+      0,
+      2,
+      3
+     ],
+     "location": [],
+     "scale": []
+    },
+    "joint_16": {
+     "rotation": [
+      0,
+      2,
+      3
+     ],
+     "location": [],
+     "scale": []
+    },
+    "joint_18": {
+     "rotation": [
+      0,
+      2,
+      3
+     ],
+     "location": [],
+     "scale": []
+    },
+    "joint_20": {
+     "rotation": [
+      0,
+      2,
+      3
+     ],
+     "location": [],
+     "scale": []
+    },
+    "joint_21": {
+     "rotation": [
+      0,
+      2,
+      3
+     ],
+     "location": [],
+     "scale": []
+    },
+    "joint_23": {
+     "rotation": [
+      0,
+      2,
+      3
+     ],
+     "location": [],
+     "scale": []
+    }
+   }
+  },
+  "ThrownDKPulled": {
+   "gltf": "anim001",
+   "frames": 21,
+   "flags": "80000000",
+   "loop": false,
+   "actions": [
+    "ThrownDKPulled"
+   ],
+   "flags_guessed": false,
+   "source": "ROM file 0x236",
+   "joints": [
+    "XRotN",
+    "joint_00",
+    "joint_01",
+    "joint_02",
+    "joint_03",
+    "joint_04",
+    "joint_05",
+    "joint_06",
+    "joint_07",
+    "joint_08",
+    "joint_09",
+    "joint_10",
+    "joint_11",
+    "joint_12",
+    "joint_13",
+    "joint_14",
+    "joint_15",
+    "joint_16",
+    "joint_17",
+    "joint_18",
+    "joint_19",
+    "joint_20",
+    "joint_21",
+    "joint_22",
+    "joint_23"
+   ],
+   "keys": {
+    "joint_00": {
+     "rotation": [
+      0,
+      10,
+      13,
+      20
+     ],
+     "location": [
+      0,
+      6,
+      10,
+      13,
+      20
+     ],
+     "scale": []
+    },
+    "joint_01": {
+     "rotation": [
+      0,
+      13,
+      20
+     ],
+     "location": [
+      0,
+      20
+     ],
+     "scale": []
+    },
+    "joint_02": {
+     "rotation": [
+      0,
+      4,
+      10,
+      13,
+      17,
+      20
+     ],
+     "location": [
+      0,
+      20
+     ],
+     "scale": []
+    },
+    "joint_04": {
+     "rotation": [
+      0,
+      5,
+      6,
+      10,
+      11,
+      12,
+      13,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+     ],
+     "location": [],
+     "scale": []
+    },
+    "joint_05": {
+     "rotation": [
+      0,
+      19,
+      20
+     ],
+     "location": [],
+     "scale": []
+    },
+    "joint_06": {
+     "rotation": [
+      0,
+      20
+     ],
+     "location": [
+      0,
+      20
+     ],
+     "scale": []
+    },
+    "joint_07": {
+     "rotation": [
+      0,
+      4,
+      10,
+      13,
+      17,
+      20
+     ],
+     "location": [
+      0,
+      20
+     ],
+     "scale": []
+    },
+    "joint_08": {
+     "rotation": [
+      0,
+      4,
+      10,
+      13,
+      17,
+      20
+     ],
+     "location": [
+      0,
+      20
+     ],
+     "scale": []
+    },
+    "joint_10": {
+     "rotation": [
+      0,
+      4,
+      5,
+      6,
+      7,
+      9,
+      10,
+      12,
+      13,
+      14,
+      16,
+      17,
+      18,
+      19,
+      20
+     ],
+     "location": [],
+     "scale": []
+    },
+    "joint_11": {
+     "rotation": [
+      0,
+      19,
+      20
+     ],
+     "location": [],
+     "scale": []
+    },
+    "joint_12": {
+     "rotation": [
+      0,
+      20
+     ],
+     "location": [],
+     "scale": []
+    },
+    "joint_13": {
+     "rotation": [
+      0,
+      20
+     ],
+     "location": [],
+     "scale": []
+    },
+    "joint_15": {
+     "rotation": [
+      0,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      11,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+     ],
+     "location": [],
+     "scale": []
+    },
+    "joint_16": {
+     "rotation": [
+      0,
+      3,
+      4,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+     ],
+     "location": [],
+     "scale": []
+    },
+    "joint_18": {
+     "rotation": [
+      0,
+      6,
+      7,
+      11,
+      12,
+      15,
+      16,
+      17,
+      19,
+      20
+     ],
+     "location": [],
+     "scale": []
+    },
+    "joint_20": {
+     "rotation": [
+      0,
+      3,
+      4,
+      7,
+      8,
+      9,
+      11,
+      12,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+     ],
+     "location": [],
+     "scale": []
+    },
+    "joint_21": {
+     "rotation": [
+      0,
+      2,
+      3,
+      4,
+      5,
+      8,
+      9,
+      13,
+      14,
+      16,
+      17,
+      18,
+      19,
+      20
+     ],
+     "location": [],
+     "scale": []
+    },
+    "joint_23": {
+     "rotation": [
+      0,
+      3,
+      4,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      16,
+      17,
+      19,
+      20
+     ],
+     "location": [],
+     "scale": []
+    }
+   }
+  },
+  "ThrownMarioBros": {
+   "gltf": "anim002",
+   "frames": 11,
+   "flags": "80000000",
+   "loop": false,
+   "actions": [
+    "ThrownMarioBros"
+   ],
+   "flags_guessed": false,
+   "source": "ROM file 0x237",
+   "joints": [
+    "XRotN",
+    "joint_00",
+    "joint_01",
+    "joint_02",
+    "joint_03",
+    "joint_04",
+    "joint_05",
+    "joint_06",
+    "joint_07",
+    "joint_08",
+    "joint_09",
+    "joint_10",
+    "joint_11",
+    "joint_12",
+    "joint_13",
+    "joint_14",
+    "joint_15",
+    "joint_16",
+    "joint_17",
+    "joint_18",
+    "joint_19",
+    "joint_20",
+    "joint_21",
+    "joint_22",
+    "joint_23"
+   ],
+   "keys": {
+    "joint_00": {
+     "rotation": [
+      0,
+      10
+     ],
+     "location": [
+      0,
+      10
+     ],
+     "scale": []
+    },
+    "joint_01": {
+     "rotation": [
+      0,
+      10
+     ],
+     "location": [],
+     "scale": []
+    },
+    "joint_02": {
+     "rotation": [
+      0,
+      6,
+      10
+     ],
+     "location": [
+      0,
+      10
+     ],
+     "scale": []
+    },
+    "joint_04": {
+     "rotation": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      8,
+      9,
+      10
+     ],
+     "location": [],
+     "scale": []
+    },
+    "joint_05": {
+     "rotation": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      9,
+      10
+     ],
+     "location": [],
+     "scale": []
+    },
+    "joint_06": {
+     "rotation": [
+      0,
+      10
+     ],
+     "location": [],
+     "scale": []
+    },
+    "joint_07": {
+     "rotation": [
+      0,
+      10
+     ],
+     "location": [
+      0,
+      10
+     ],
+     "scale": []
+    },
+    "joint_08": {
+     "rotation": [
+      0,
+      10
+     ],
+     "location": [],
+     "scale": []
+    },
+    "joint_10": {
+     "rotation": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      7,
+      8,
+      9,
+      10
+     ],
+     "location": [],
+     "scale": []
+    },
+    "joint_11": {
+     "rotation": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      9,
+      10
+     ],
+     "location": [],
+     "scale": []
+    },
+    "joint_12": {
+     "rotation": [
+      0,
+      10
+     ],
+     "location": [],
+     "scale": []
+    },
+    "joint_13": {
+     "rotation": [
+      0,
+      8,
+      10
+     ],
+     "location": [],
+     "scale": []
+    },
+    "joint_15": {
+     "rotation": [
+      0,
+      2,
+      3,
+      7,
+      8,
+      9,
+      10
+     ],
+     "location": [],
+     "scale": []
+    },
+    "joint_16": {
+     "rotation": [
+      0,
+      2,
+      3,
+      5,
+      6,
+      9,
+      10
+     ],
+     "location": [],
+     "scale": []
+    },
+    "joint_18": {
+     "rotation": [
+      0,
+      9,
+      10
+     ],
+     "location": [],
+     "scale": []
+    },
+    "joint_20": {
+     "rotation": [
+      0,
+      6,
+      7,
+      8,
+      9,
+      10
+     ],
+     "location": [],
+     "scale": []
+    },
+    "joint_21": {
+     "rotation": [
+      0,
+      3,
+      4,
+      8,
+      9,
+      10
+     ],
+     "location": [],
+     "scale": []
+    },
+    "joint_23": {
+     "rotation": [
+      0,
+      9,
+      10
+     ],
+     "location": [],
+     "scale": []
+    }
+   }
+  },
+  "ThrownDK": {
+   "gltf": "anim003",
+   "frames": 13,
+   "flags": "80000000",
+   "loop": true,
+   "actions": [
+    "ThrownDK"
+   ],
+   "flags_guessed": false,
+   "source": "ROM file 0x238",
+   "joints": [
+    "XRotN",
+    "joint_00",
+    "joint_01",
+    "joint_02",
+    "joint_03",
+    "joint_04",
+    "joint_05",
+    "joint_06",
+    "joint_07",
+    "joint_08",
+    "joint_09",
+    "joint_10",
+    "joint_11",
+    "joint_12",
+    "joint_13",
+    "joint_14",
+    "joint_15",
+    "joint_16",
+    "joint_17",
+    "joint_18",
+    "joint_19",
+    "joint_20",
+    "joint_21",
+    "joint_22",
+    "joint_23"
+   ],
+   "keys": {
+    "joint_00": {
+     "rotation": [
+      0,
+      6,
+      12
+     ],
+     "location": [
+      0,
+      6,
+      12
+     ],
+     "scale": []
+    },
+    "joint_01": {
+     "rotation": [
+      0,
+      6,
+      12
+     ],
+     "location": [
+      0,
+      12
+     ],
+     "scale": []
+    },
+    "joint_02": {
+     "rotation": [
+      0,
+      6,
+      12
+     ],
+     "location": [
+      0,
+      12
+     ],
+     "scale": []
+    },
+    "joint_04": {
+     "rotation": [
+      0,
+      3,
+      4,
+      5,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "location": [],
+     "scale": []
+    },
+    "joint_05": {
+     "rotation": [
+      0,
+      11,
+      12
+     ],
+     "location": [],
+     "scale": []
+    },
+    "joint_06": {
+     "rotation": [
+      0,
+      12
+     ],
+     "location": [
+      0,
+      12
+     ],
+     "scale": []
+    },
+    "joint_07": {
+     "rotation": [
+      0,
+      6,
+      12
+     ],
+     "location": [
+      0,
+      12
+     ],
+     "scale": []
+    },
+    "joint_08": {
+     "rotation": [
+      0,
+      6,
+      12
+     ],
+     "location": [
+      0,
+      12
+     ],
+     "scale": []
+    },
+    "joint_10": {
+     "rotation": [
+      0,
+      2,
+      3,
+      4,
+      5,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "location": [],
+     "scale": []
+    },
+    "joint_11": {
+     "rotation": [
+      0,
+      11,
+      12
+     ],
+     "location": [],
+     "scale": []
+    },
+    "joint_12": {
+     "rotation": [
+      0,
+      12
+     ],
+     "location": [],
+     "scale": []
+    },
+    "joint_13": {
+     "rotation": [
+      0,
+      12
+     ],
+     "location": [],
+     "scale": []
+    },
+    "joint_15": {
+     "rotation": [
+      0,
+      4,
+      5,
+      10,
+      11,
+      12
+     ],
+     "location": [],
+     "scale": []
+    },
+    "joint_16": {
+     "rotation": [
+      0,
+      2,
+      3,
+      6,
+      7,
+      10,
+      11,
+      12
+     ],
+     "location": [],
+     "scale": []
+    },
+    "joint_18": {
+     "rotation": [
+      0,
+      9,
+      10,
+      11,
+      12
+     ],
+     "location": [],
+     "scale": []
+    },
+    "joint_20": {
+     "rotation": [
+      0,
+      5,
+      6,
+      9,
+      10,
+      11,
+      12
+     ],
+     "location": [],
+     "scale": []
+    },
+    "joint_21": {
+     "rotation": [
+      0,
+      4,
+      5,
+      10,
+      11,
+      12
+     ],
+     "location": [],
+     "scale": []
+    },
+    "joint_23": {
+     "rotation": [
+      0,
+      8,
+      9,
+      11,
+      12
+     ],
+     "location": [],
+     "scale": []
+    }
+   }
+  },
+  "Thrown2": {
+   "gltf": "anim004",
+   "frames": 25,
+   "flags": "80000000",
+   "loop": true,
+   "actions": [
+    "Thrown2"
+   ],
+   "flags_guessed": false,
+   "source": "ROM file 0x239",
+   "joints": [
+    "XRotN",
+    "joint_00",
+    "joint_01",
+    "joint_02",
+    "joint_03",
+    "joint_04",
+    "joint_05",
+    "joint_06",
+    "joint_07",
+    "joint_08",
+    "joint_09",
+    "joint_10",
+    "joint_11",
+    "joint_12",
+    "joint_13",
+    "joint_14",
+    "joint_15",
+    "joint_16",
+    "joint_17",
+    "joint_18",
+    "joint_19",
+    "joint_20",
+    "joint_21",
+    "joint_22",
+    "joint_23"
+   ],
+   "keys": {
+    "joint_00": {
+     "rotation": [
+      0,
+      24
+     ],
+     "location": [
+      0,
+      24
+     ],
+     "scale": []
+    },
+    "joint_01": {
+     "rotation": [
+      0,
+      24
+     ],
+     "location": [],
+     "scale": []
+    },
+    "joint_02": {
+     "rotation": [
+      0,
+      6,
+      12,
+      18,
+      24
+     ],
+     "location": [
+      0,
+      24
+     ],
+     "scale": []
+    },
+    "joint_04": {
+     "rotation": [
+      0,
+      8,
+      9,
+      10,
+      22,
+      23,
+      24
+     ],
+     "location": [],
+     "scale": []
+    },
+    "joint_05": {
+     "rotation": [
+      0,
+      23,
+      24
+     ],
+     "location": [],
+     "scale": []
+    },
+    "joint_06": {
+     "rotation": [],
+     "location": [
+      0,
+      24
+     ],
+     "scale": []
+    },
+    "joint_07": {
+     "rotation": [
+      0,
+      6,
+      12,
+      18,
+      24
+     ],
+     "location": [
+      0,
+      24
+     ],
+     "scale": []
+    },
+    "joint_08": {
+     "rotation": [
+      0,
+      6,
+      12,
+      18,
+      24
+     ],
+     "location": [
+      0,
+      24
+     ],
+     "scale": []
+    },
+    "joint_10": {
+     "rotation": [
+      0,
+      9,
+      10,
+      16,
+      17,
+      22,
+      23,
+      24
+     ],
+     "location": [],
+     "scale": []
+    },
+    "joint_11": {
+     "rotation": [
+      0,
+      23,
+      24
+     ],
+     "location": [],
+     "scale": []
+    },
+    "joint_12": {
+     "rotation": [
+      0,
+      24
+     ],
+     "location": [],
+     "scale": []
+    },
+    "joint_13": {
+     "rotation": [
+      0,
+      24
+     ],
+     "location": [],
+     "scale": []
+    },
+    "joint_15": {
+     "rotation": [
+      0,
+      9,
+      10,
+      11,
+      12,
+      16,
+      17,
+      18,
+      19,
+      20,
+      22,
+      23,
+      24
+     ],
+     "location": [],
+     "scale": []
+    },
+    "joint_16": {
+     "rotation": [
+      0,
+      8,
+      9,
+      13,
+      14,
+      17,
+      18,
+      21,
+      22,
+      23,
+      24
+     ],
+     "location": [],
+     "scale": []
+    },
+    "joint_18": {
+     "rotation": [
+      0,
+      8,
+      9,
+      17,
+      18,
+      20,
+      21,
+      23,
+      24
+     ],
+     "location": [],
+     "scale": []
+    },
+    "joint_20": {
+     "rotation": [
+      0,
+      5,
+      6,
+      9,
+      10,
+      11,
+      12,
+      14,
+      15,
+      22,
+      23,
+      24
+     ],
+     "location": [],
+     "scale": []
+    },
+    "joint_21": {
+     "rotation": [
+      0,
+      4,
+      5,
+      7,
+      8,
+      11,
+      12,
+      18,
+      19,
+      23,
+      24
+     ],
+     "location": [],
+     "scale": []
+    },
+    "joint_23": {
+     "rotation": [
+      0,
+      5,
+      6,
+      10,
+      11,
+      16,
+      17,
+      23,
+      24
+     ],
+     "location": [],
+     "scale": []
+    }
+   }
+  },
+  "Thrown1": {
+   "gltf": "anim005",
+   "frames": 41,
+   "flags": "80000000",
+   "loop": false,
+   "actions": [
+    "Thrown1"
+   ],
+   "flags_guessed": false,
+   "source": "ROM file 0x23A",
+   "joints": [
+    "XRotN",
+    "joint_00",
+    "joint_01",
+    "joint_02",
+    "joint_03",
+    "joint_04",
+    "joint_05",
+    "joint_06",
+    "joint_07",
+    "joint_08",
+    "joint_09",
+    "joint_10",
+    "joint_11",
+    "joint_12",
+    "joint_13",
+    "joint_14",
+    "joint_15",
+    "joint_16",
+    "joint_17",
+    "joint_18",
+    "joint_19",
+    "joint_20",
+    "joint_21",
+    "joint_22",
+    "joint_23"
+   ],
+   "keys": {
+    "joint_00": {
+     "rotation": [
+      0,
+      40
+     ],
+     "location": [
+      0,
+      20,
+      40
+     ],
+     "scale": []
+    },
+    "joint_01": {
+     "rotation": [
+      0,
+      40
+     ],
+     "location": [],
+     "scale": []
+    },
+    "joint_02": {
+     "rotation": [
+      0,
+      20,
+      30,
+      40
+     ],
+     "location": [
+      0,
+      40
+     ],
+     "scale": []
+    },
+    "joint_04": {
+     "rotation": [
+      0,
+      13,
+      14,
+      17,
+      18,
+      28,
+      29,
+      34,
+      35,
+      39,
+      40
+     ],
+     "location": [],
+     "scale": []
+    },
+    "joint_05": {
+     "rotation": [
+      0,
+      39,
+      40
+     ],
+     "location": [],
+     "scale": []
+    },
+    "joint_06": {
+     "rotation": [
+      0,
+      40
+     ],
+     "location": [],
+     "scale": []
+    },
+    "joint_07": {
+     "rotation": [
+      0,
+      20,
+      40
+     ],
+     "location": [
+      0,
+      40
+     ],
+     "scale": []
+    },
+    "joint_08": {
+     "rotation": [
+      0,
+      10,
+      20,
+      30,
+      40
+     ],
+     "location": [],
+     "scale": []
+    },
+    "joint_10": {
+     "rotation": [
+      0,
+      16,
+      17,
+      22,
+      23,
+      24,
+      25,
+      27,
+      28,
+      32,
+      33,
+      39,
+      40
+     ],
+     "location": [],
+     "scale": []
+    },
+    "joint_11": {
+     "rotation": [
+      0,
+      39,
+      40
+     ],
+     "location": [],
+     "scale": []
+    },
+    "joint_12": {
+     "rotation": [
+      0,
+      40
+     ],
+     "location": [],
+     "scale": []
+    },
+    "joint_13": {
+     "rotation": [
+      0,
+      40
+     ],
+     "location": [],
+     "scale": []
+    },
+    "joint_15": {
+     "rotation": [
+      0,
+      14,
+      15,
+      18,
+      19,
+      32,
+      33,
+      35,
+      36,
+      39,
+      40
+     ],
+     "location": [],
+     "scale": []
+    },
+    "joint_16": {
+     "rotation": [
+      0,
+      39,
+      40
+     ],
+     "location": [],
+     "scale": []
+    },
+    "joint_18": {
+     "rotation": [
+      0,
+      13,
+      14,
+      15,
+      22,
+      23,
+      31,
+      32,
+      39,
+      40
+     ],
+     "location": [],
+     "scale": []
+    },
+    "joint_20": {
+     "rotation": [
+      0,
+      12,
+      13,
+      14,
+      28,
+      29,
+      38,
+      39,
+      40
+     ],
+     "location": [],
+     "scale": []
+    },
+    "joint_21": {
+     "rotation": [
+      0,
+      39,
+      40
+     ],
+     "location": [],
+     "scale": []
+    },
+    "joint_23": {
+     "rotation": [
+      0,
+      15,
+      16,
+      18,
+      19,
+      28,
+      29,
+      30,
+      38,
+      39,
+      40
+     ],
+     "location": [],
+     "scale": []
+    }
+   }
+  }
+ },
+ "hidden_parts": [
+  "XRotN",
+  "TransN",
+  "YRotN",
+  "joint_24"
+ ],
+ "hidden_part_parents": [
+  "TopN",
+  "TopN",
+  "XRotN",
+  "joint_00"
+ ],
+ "joint_tree": {
+  "setup": [
+   [
+    4,
+    0
+   ],
+   [
+    5,
+    1
+   ],
+   [
+    6,
+    2
+   ],
+   [
+    7,
+    3
+   ],
+   [
+    8,
+    4
+   ],
+   [
+    9,
+    5
+   ],
+   [
+    10,
+    6
+   ],
+   [
+    11,
+    3
+   ],
+   [
+    12,
+    4
+   ],
+   [
+    13,
+    3
+   ],
+   [
+    14,
+    4
+   ],
+   [
+    15,
+    5
+   ],
+   [
+    16,
+    6
+   ],
+   [
+    17,
+    7
+   ],
+   [
+    18,
+    2
+   ],
+   [
+    19,
+    3
+   ],
+   [
+    20,
+    4
+   ],
+   [
+    21,
+    5
+   ],
+   [
+    22,
+    6
+   ],
+   [
+    23,
+    2
+   ],
+   [
+    24,
+    3
+   ],
+   [
+    25,
+    4
+   ],
+   [
+    26,
+    5
+   ],
+   [
+    27,
+    6
+   ]
+  ],
+  "hidden": [
+   [
+    2,
+    0,
+    3
+   ],
+   [
+    1,
+    0,
+    3
+   ],
+   [
+    3,
+    2,
+    0
+   ],
+   [
+    28,
+    4,
+    0
+   ]
+  ],
+  "all": [
+   [
+    4,
+    0
+   ],
+   [
+    5,
+    1
+   ],
+   [
+    6,
+    2
+   ],
+   [
+    7,
+    3
+   ],
+   [
+    8,
+    4
+   ],
+   [
+    9,
+    5
+   ],
+   [
+    10,
+    6
+   ],
+   [
+    11,
+    3
+   ],
+   [
+    12,
+    4
+   ],
+   [
+    13,
+    3
+   ],
+   [
+    14,
+    4
+   ],
+   [
+    15,
+    5
+   ],
+   [
+    16,
+    6
+   ],
+   [
+    17,
+    7
+   ],
+   [
+    18,
+    2
+   ],
+   [
+    19,
+    3
+   ],
+   [
+    20,
+    4
+   ],
+   [
+    21,
+    5
+   ],
+   [
+    22,
+    6
+   ],
+   [
+    23,
+    2
+   ],
+   [
+    24,
+    3
+   ],
+   [
+    25,
+    4
+   ],
+   [
+    26,
+    5
+   ],
+   [
+    27,
+    6
+   ],
+   [
+    28,
+    1
+   ]
+  ]
+ },
+ "joint_attrs": {
+  "joints": 25,
+  "setup": [
+   4294967040,
+   0
+  ],
+  "animlock": [
+   272781824,
+   0
+  ],
+  "effect": [
+   12,
+   15,
+   20,
+   25,
+   9
+  ],
+  "hidden": [
+   [
+    2,
+    0,
+    1,
+    3
+   ],
+   [
+    1,
+    0,
+    0,
+    3
+   ],
+   [
+    3,
+    2,
+    1,
+    0
+   ],
+   [
+    28,
+    4,
+    1,
+    0
+   ]
+  ],
+  "foot": {
+   "r": 23,
+   "r_len": 60.89099884033203,
+   "l": 18,
+   "l_len": 60.89099884033203
+  },
+  "item_heavy": 28,
+  "item_light": 17,
+  "translate_scales": null,
+  "texture_parts": [
+   [
+    12,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    90
+   ]
+  ],
+  "access_joint": null
+ },
+ "lights": {
+  "light": "FFFFFF",
+  "shadow": "4C4C4C"
+ },
+ "mobj_order": {
+  "hi": {
+   "2": [
+    "mat_000"
+   ],
+   "4": [
+    "mat_001"
+   ],
+   "5": [
+    "mat_001"
+   ],
+   "8": [
+    "mat_003",
+    "mat_004",
+    "mat_005"
+   ],
+   "10": [
+    "mat_001"
+   ],
+   "11": [
+    "mat_001"
+   ],
+   "15": [
+    "mat_008"
+   ],
+   "16": [
+    "mat_008"
+   ],
+   "18": [
+    "mat_009"
+   ],
+   "20": [
+    "mat_008"
+   ],
+   "21": [
+    "mat_008"
+   ],
+   "23": [
+    "mat_009"
+   ]
+  }
+ }
+}

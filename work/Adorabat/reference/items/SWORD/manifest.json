@@ -1,0 +1,153 @@
+{
+ "costumes": 1,
+ "joints": [
+  {
+   "index": 0,
+   "parent": null,
+   "depth": 0
+  },
+  {
+   "index": 1,
+   "parent": 0,
+   "depth": 1
+  },
+  {
+   "index": 2,
+   "parent": 1,
+   "depth": 2
+  }
+ ],
+ "materials": {
+  "mat_000": {
+   "kind": "prim",
+   "images": [],
+   "palettes": [],
+   "costumes": [],
+   "costume_map": [],
+   "color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "state": [
+    [
+     "D9FDF9FF",
+     "00020400"
+    ],
+    [
+     "FCFFFFFF",
+     "FFFE7D3E"
+    ]
+   ]
+  },
+  "mat_001": {
+   "kind": "tex",
+   "images": [
+    "textures/mat_001.png"
+   ],
+   "palettes": [],
+   "costumes": [
+    "textures/mat_001.png"
+   ],
+   "costume_map": [
+    [
+     0,
+     0
+    ]
+   ],
+   "size": [
+    16,
+    16
+   ],
+   "tile_size": [
+    32,
+    32
+   ],
+   "fmt": 4,
+   "siz": 0,
+   "format": "I4",
+   "wrap": {
+    "s": "mirror",
+    "t": "mirror",
+    "mask_s": 4,
+    "mask_t": 4,
+    "clamp_s": 2.0,
+    "clamp_t": 2.0
+   },
+   "state": [
+    [
+     "D9FDF9FF",
+     "00000000"
+    ],
+    [
+     "E2001E01",
+     "00000001"
+    ],
+    [
+     "F9000000",
+     "00000008"
+    ],
+    [
+     "FA000000",
+     "FFFFFFFF"
+    ],
+    [
+     "FB000000",
+     "FF0080FF"
+    ],
+    [
+     "FC30FE61",
+     "55FEF379"
+    ]
+   ],
+   "image_source": "inline",
+   "palette_source": null,
+   "image_addrs": [
+    5736
+   ],
+   "palette_addrs": [],
+   "dl_link": 1
+  }
+ },
+ "objects": {
+  "hi_j01": {
+   "joint": 1,
+   "triangles": 11,
+   "draw_order": [
+    "mat_000"
+   ],
+   "detail": "hi"
+  },
+  "hi_j02": {
+   "joint": 2,
+   "triangles": 2,
+   "draw_order": [
+    "mat_001"
+   ],
+   "detail": "hi"
+  }
+ },
+ "model_parts": [],
+ "expressions": [],
+ "attributes_offset": 400,
+ "character_sha1": "0467310f46da72064f131cd4fa50c3a0e84441fa",
+ "tex_flip_v": true,
+ "tex_layout": 2,
+ "object": {
+  "attr": 400,
+  "single_file": false,
+  "dl_only": false,
+  "kind": "item",
+  "rom_file": 251,
+  "model_file": 86,
+  "name": "SWORD"
+ },
+ "lights": {
+  "light": "660000",
+  "shadow": "190000"
+ },
+ "mobj_order": {
+  "hi": {}
+ }
+}

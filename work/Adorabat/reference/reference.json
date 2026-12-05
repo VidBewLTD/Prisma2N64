@@ -1,0 +1,186 @@
+{
+ "hold": {
+  "light": {
+   "joint": 17,
+   "bone": "joint_13",
+   "world": [
+    [
+     -0.48019663940586127,
+     0.08554202196731778,
+     0.8729798107522648,
+     -102.91146909848304
+    ],
+    [
+     -0.8771108432331344,
+     -0.05745562236831129,
+     -0.47683898764795846,
+     91.42920940560896
+    ],
+    [
+     0.00936782718548675,
+     -0.9946765373406639,
+     0.10261983179585671,
+     18.147252636152455
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  "heavy": {
+   "joint": 28,
+   "bone": "joint_24",
+   "world": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     136.0822296142578
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     120.00000662939453
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  }
+ },
+ "size": 0.6000000238418579,
+ "items": [
+  {
+   "name": "LGUN",
+   "label": "Ray Gun",
+   "dir": "items\\LGUN",
+   "hold": "light"
+  },
+  {
+   "name": "SWORD",
+   "label": "Beam Sword",
+   "dir": "items\\SWORD",
+   "hold": "light"
+  },
+  {
+   "name": "HAMMER",
+   "label": "Hammer",
+   "dir": "items\\HAMMER",
+   "hold": "light"
+  },
+  {
+   "name": "BOX",
+   "label": "Crate",
+   "dir": "items\\BOX",
+   "hold": "heavy"
+  },
+  {
+   "name": "TARU",
+   "label": "Barrel",
+   "dir": "items\\TARU",
+   "hold": "heavy"
+  }
+ ],
+ "opponent": {
+  "name": "Mario",
+  "dir": "opponent",
+  "size": 1.1200000047683716,
+  "animations": [
+   "CapturePulled | EggLayPulled",
+   "ThrownDKPulled",
+   "ThrownMarioBros",
+   "ThrownDK",
+   "Thrown2",
+   "Thrown1"
+  ]
+ },
+ "shield_graphic": {
+  "texture": "shield.png",
+  "half": 30,
+  "prim_alpha": 192,
+  "health_max": 55,
+  "scale_min": 0.35,
+  "colors": [
+   {
+    "prim": [
+     255,
+     255,
+     255
+    ],
+    "env": [
+     255,
+     0,
+     0
+    ]
+   },
+   {
+    "prim": [
+     255,
+     255,
+     255
+    ],
+    "env": [
+     0,
+     255,
+     0
+    ]
+   },
+   {
+    "prim": [
+     255,
+     255,
+     255
+    ],
+    "env": [
+     0,
+     0,
+     255
+    ]
+   },
+   {
+    "prim": [
+     255,
+     255,
+     255
+    ],
+    "env": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "prim": [
+     255,
+     255,
+     255
+    ],
+    "env": [
+     192,
+     192,
+     192
+    ]
+   }
+  ],
+  "ports": [
+   "P1",
+   "P2",
+   "P3",
+   "P4 / CPU",
+   "Hit"
+  ]
+ }
+}

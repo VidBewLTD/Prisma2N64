@@ -1,0 +1,992 @@
+{
+ "New Project 2": {
+  "frames": 141,
+  "matches": [
+   {
+    "action": "FALL",
+    "score": 0.581,
+    "frame_diff": 130,
+    "clip_bones": [
+     "joint_04",
+     "joint_10",
+     "joint_07",
+     "joint_09"
+    ],
+    "old_bones": [
+     "joint_04",
+     "joint_10",
+     "joint_02",
+     "joint_20"
+    ]
+   },
+   {
+    "action": "JUMP_AB",
+    "score": 0.581,
+    "frame_diff": 130,
+    "clip_bones": [
+     "joint_04",
+     "joint_10",
+     "joint_07",
+     "joint_09"
+    ],
+    "old_bones": [
+     "joint_04",
+     "joint_10",
+     "joint_02",
+     "joint_20"
+    ]
+   },
+   {
+    "action": "JUMP_AF",
+    "score": 0.581,
+    "frame_diff": 130,
+    "clip_bones": [
+     "joint_04",
+     "joint_10",
+     "joint_07",
+     "joint_09"
+    ],
+    "old_bones": [
+     "joint_04",
+     "joint_10",
+     "joint_02",
+     "joint_20"
+    ]
+   },
+   {
+    "action": "FALL_AIR",
+    "score": 0.547,
+    "frame_diff": 130,
+    "clip_bones": [
+     "joint_04",
+     "joint_10",
+     "joint_07",
+     "joint_09"
+    ],
+    "old_bones": [
+     "joint_04",
+     "joint_10",
+     "joint_15",
+     "joint_16"
+    ]
+   },
+   {
+    "action": "JUMP_F",
+    "score": 0.458,
+    "frame_diff": 100,
+    "clip_bones": [
+     "joint_04",
+     "joint_10",
+     "joint_07",
+     "joint_09"
+    ],
+    "old_bones": [
+     "joint_04",
+     "joint_10",
+     "joint_20",
+     "joint_06"
+    ]
+   }
+  ]
+ },
+ "New Project 3": {
+  "frames": 89,
+  "matches": [
+   {
+    "action": "STUN",
+    "score": 0.438,
+    "frame_diff": 32,
+    "clip_bones": [
+     "joint_07",
+     "joint_15",
+     "joint_20",
+     "joint_00"
+    ],
+    "old_bones": [
+     "joint_07",
+     "joint_02",
+     "joint_20",
+     "joint_23"
+    ]
+   },
+   {
+    "action": "JUMP_F",
+    "score": 0.353,
+    "frame_diff": 48,
+    "clip_bones": [
+     "joint_07",
+     "joint_15",
+     "joint_20",
+     "joint_00"
+    ],
+    "old_bones": [
+     "joint_04",
+     "joint_10",
+     "joint_20",
+     "joint_06"
+    ]
+   },
+   {
+    "action": "CROUCH_IDLE",
+    "score": 0.33,
+    "frame_diff": 43,
+    "clip_bones": [
+     "joint_07",
+     "joint_15",
+     "joint_20",
+     "joint_00"
+    ],
+    "old_bones": [
+     "joint_20",
+     "joint_15",
+     "joint_23",
+     "joint_18"
+    ]
+   },
+   {
+    "action": "FALL_AIR",
+    "score": 0.302,
+    "frame_diff": 78,
+    "clip_bones": [
+     "joint_07",
+     "joint_15",
+     "joint_20",
+     "joint_00"
+    ],
+    "old_bones": [
+     "joint_04",
+     "joint_10",
+     "joint_15",
+     "joint_16"
+    ]
+   },
+   {
+    "action": "DOWNSTAND_U",
+    "score": 0.202,
+    "frame_diff": 58,
+    "clip_bones": [
+     "joint_07",
+     "joint_15",
+     "joint_20",
+     "joint_00"
+    ],
+    "old_bones": [
+     "joint_04",
+     "joint_10",
+     "joint_12",
+     "joint_11"
+    ]
+   }
+  ]
+ },
+ "New Project 4": {
+  "frames": 49,
+  "matches": [
+   {
+    "action": "JUMP_F",
+    "score": 0.242,
+    "frame_diff": 8,
+    "clip_bones": [
+     "joint_07",
+     "joint_10",
+     "joint_04",
+     "joint_20"
+    ],
+    "old_bones": [
+     "joint_04",
+     "joint_10",
+     "joint_20",
+     "joint_06"
+    ]
+   },
+   {
+    "action": "FALL_AIR",
+    "score": 0.239,
+    "frame_diff": 38,
+    "clip_bones": [
+     "joint_07",
+     "joint_10",
+     "joint_04",
+     "joint_20"
+    ],
+    "old_bones": [
+     "joint_04",
+     "joint_10",
+     "joint_15",
+     "joint_16"
+    ]
+   },
+   {
+    "action": "FALL",
+    "score": 0.216,
+    "frame_diff": 38,
+    "clip_bones": [
+     "joint_07",
+     "joint_10",
+     "joint_04",
+     "joint_20"
+    ],
+    "old_bones": [
+     "joint_04",
+     "joint_10",
+     "joint_02",
+     "joint_20"
+    ]
+   },
+   {
+    "action": "JUMP_AB",
+    "score": 0.216,
+    "frame_diff": 38,
+    "clip_bones": [
+     "joint_07",
+     "joint_10",
+     "joint_04",
+     "joint_20"
+    ],
+    "old_bones": [
+     "joint_04",
+     "joint_10",
+     "joint_02",
+     "joint_20"
+    ]
+   },
+   {
+    "action": "JUMP_AF",
+    "score": 0.216,
+    "frame_diff": 38,
+    "clip_bones": [
+     "joint_07",
+     "joint_10",
+     "joint_04",
+     "joint_20"
+    ],
+    "old_bones": [
+     "joint_04",
+     "joint_10",
+     "joint_02",
+     "joint_20"
+    ]
+   }
+  ]
+ },
+ "New Project 5": {
+  "frames": 19,
+  "matches": [
+   {
+    "action": "FALL",
+    "score": 0.122,
+    "frame_diff": 8,
+    "clip_bones": [
+     "joint_10",
+     "joint_04",
+     "joint_07",
+     "joint_00"
+    ],
+    "old_bones": [
+     "joint_04",
+     "joint_10",
+     "joint_02",
+     "joint_20"
+    ]
+   },
+   {
+    "action": "JUMP_AB",
+    "score": 0.122,
+    "frame_diff": 8,
+    "clip_bones": [
+     "joint_10",
+     "joint_04",
+     "joint_07",
+     "joint_00"
+    ],
+    "old_bones": [
+     "joint_04",
+     "joint_10",
+     "joint_02",
+     "joint_20"
+    ]
+   },
+   {
+    "action": "JUMP_AF",
+    "score": 0.122,
+    "frame_diff": 8,
+    "clip_bones": [
+     "joint_10",
+     "joint_04",
+     "joint_07",
+     "joint_00"
+    ],
+    "old_bones": [
+     "joint_04",
+     "joint_10",
+     "joint_02",
+     "joint_20"
+    ]
+   },
+   {
+    "action": "CLAP",
+    "score": 0.094,
+    "frame_diff": 102,
+    "clip_bones": [
+     "joint_10",
+     "joint_04",
+     "joint_07",
+     "joint_00"
+    ],
+    "old_bones": [
+     "joint_10",
+     "joint_04",
+     "joint_06",
+     "joint_12"
+    ]
+   },
+   {
+    "action": "VICTORY2",
+    "score": 0.091,
+    "frame_diff": 102,
+    "clip_bones": [
+     "joint_10",
+     "joint_04",
+     "joint_07",
+     "joint_00"
+    ],
+    "old_bones": [
+     "joint_10",
+     "joint_15",
+     "joint_18",
+     "joint_11"
+    ]
+   }
+  ]
+ },
+ "New Project 6": {
+  "frames": 59,
+  "matches": [
+   {
+    "action": "STUN",
+    "score": 0.015,
+    "frame_diff": 62,
+    "clip_bones": [
+     "joint_07",
+     "joint_00",
+     "joint_01",
+     "joint_02"
+    ],
+    "old_bones": [
+     "joint_07",
+     "joint_02",
+     "joint_20",
+     "joint_23"
+    ]
+   },
+   {
+    "action": "JUMP_F",
+    "score": 0.011,
+    "frame_diff": 18,
+    "clip_bones": [
+     "joint_07",
+     "joint_00",
+     "joint_01",
+     "joint_02"
+    ],
+    "old_bones": [
+     "joint_04",
+     "joint_10",
+     "joint_20",
+     "joint_06"
+    ]
+   },
+   {
+    "action": "PASS",
+    "score": 0.007,
+    "frame_diff": 33,
+    "clip_bones": [
+     "joint_07",
+     "joint_00",
+     "joint_01",
+     "joint_02"
+    ],
+    "old_bones": [
+     "joint_00",
+     "joint_01",
+     "joint_10",
+     "joint_07"
+    ]
+   },
+   {
+    "action": "FALL_AIR",
+    "score": 0.007,
+    "frame_diff": 48,
+    "clip_bones": [
+     "joint_07",
+     "joint_00",
+     "joint_01",
+     "joint_02"
+    ],
+    "old_bones": [
+     "joint_04",
+     "joint_10",
+     "joint_15",
+     "joint_16"
+    ]
+   },
+   {
+    "action": "JUMPSQUAT",
+    "score": 0.005,
+    "frame_diff": 51,
+    "clip_bones": [
+     "joint_07",
+     "joint_00",
+     "joint_01",
+     "joint_02"
+    ],
+    "old_bones": [
+     "joint_02",
+     "joint_04",
+     "joint_11",
+     "joint_05"
+    ]
+   }
+  ]
+ },
+ "New Project 7": {
+  "frames": 59,
+  "matches": [
+   {
+    "action": "STUN",
+    "score": 0.384,
+    "frame_diff": 62,
+    "clip_bones": [
+     "joint_07",
+     "joint_00",
+     "joint_01",
+     "joint_02"
+    ],
+    "old_bones": [
+     "joint_07",
+     "joint_02",
+     "joint_20",
+     "joint_23"
+    ]
+   },
+   {
+    "action": "JUMP_F",
+    "score": 0.27,
+    "frame_diff": 18,
+    "clip_bones": [
+     "joint_07",
+     "joint_00",
+     "joint_01",
+     "joint_02"
+    ],
+    "old_bones": [
+     "joint_04",
+     "joint_10",
+     "joint_20",
+     "joint_06"
+    ]
+   },
+   {
+    "action": "PASS",
+    "score": 0.185,
+    "frame_diff": 33,
+    "clip_bones": [
+     "joint_07",
+     "joint_00",
+     "joint_01",
+     "joint_02"
+    ],
+    "old_bones": [
+     "joint_00",
+     "joint_01",
+     "joint_10",
+     "joint_07"
+    ]
+   },
+   {
+    "action": "FALL_AIR",
+    "score": 0.165,
+    "frame_diff": 48,
+    "clip_bones": [
+     "joint_07",
+     "joint_00",
+     "joint_01",
+     "joint_02"
+    ],
+    "old_bones": [
+     "joint_04",
+     "joint_10",
+     "joint_15",
+     "joint_16"
+    ]
+   },
+   {
+    "action": "JUMPSQUAT",
+    "score": 0.126,
+    "frame_diff": 51,
+    "clip_bones": [
+     "joint_07",
+     "joint_00",
+     "joint_01",
+     "joint_02"
+    ],
+    "old_bones": [
+     "joint_02",
+     "joint_04",
+     "joint_11",
+     "joint_05"
+    ]
+   }
+  ]
+ },
+ "New Project 9": {
+  "frames": 35,
+  "matches": [
+   {
+    "action": "1P_CPU_POSE",
+    "score": 0.0,
+    "frame_diff": 33,
+    "clip_bones": [
+     "joint_00",
+     "joint_01",
+     "joint_02",
+     "joint_03"
+    ],
+    "old_bones": [
+     "joint_00",
+     "joint_01",
+     "joint_02",
+     "joint_03"
+    ]
+   },
+   {
+    "action": "1P_POSE",
+    "score": 0.0,
+    "frame_diff": 33,
+    "clip_bones": [
+     "joint_00",
+     "joint_01",
+     "joint_02",
+     "joint_03"
+    ],
+    "old_bones": [
+     "joint_00",
+     "joint_01",
+     "joint_02",
+     "joint_03"
+    ]
+   },
+   {
+    "action": "CLAP",
+    "score": 0.0,
+    "frame_diff": 86,
+    "clip_bones": [
+     "joint_00",
+     "joint_01",
+     "joint_02",
+     "joint_03"
+    ],
+    "old_bones": [
+     "joint_10",
+     "joint_04",
+     "joint_06",
+     "joint_12"
+    ]
+   },
+   {
+    "action": "CROUCH",
+    "score": 0.0,
+    "frame_diff": 26,
+    "clip_bones": [
+     "joint_00",
+     "joint_01",
+     "joint_02",
+     "joint_03"
+    ],
+    "old_bones": [
+     "joint_04",
+     "joint_05",
+     "joint_16",
+     "joint_21"
+    ]
+   },
+   {
+    "action": "CROUCH_END",
+    "score": 0.0,
+    "frame_diff": 22,
+    "clip_bones": [
+     "joint_00",
+     "joint_01",
+     "joint_02",
+     "joint_03"
+    ],
+    "old_bones": [
+     "joint_06",
+     "joint_12",
+     "joint_05",
+     "joint_04"
+    ]
+   }
+  ]
+ },
+ "appear1": {
+  "frames": 119,
+  "matches": [
+   {
+    "action": "FALL_AIR",
+    "score": 0.283,
+    "frame_diff": 108,
+    "clip_bones": [
+     "joint_04",
+     "joint_07",
+     "joint_10",
+     "joint_00"
+    ],
+    "old_bones": [
+     "joint_04",
+     "joint_10",
+     "joint_15",
+     "joint_16"
+    ]
+   },
+   {
+    "action": "FALL",
+    "score": 0.281,
+    "frame_diff": 108,
+    "clip_bones": [
+     "joint_04",
+     "joint_07",
+     "joint_10",
+     "joint_00"
+    ],
+    "old_bones": [
+     "joint_04",
+     "joint_10",
+     "joint_02",
+     "joint_20"
+    ]
+   },
+   {
+    "action": "JUMP_AB",
+    "score": 0.281,
+    "frame_diff": 108,
+    "clip_bones": [
+     "joint_04",
+     "joint_07",
+     "joint_10",
+     "joint_00"
+    ],
+    "old_bones": [
+     "joint_04",
+     "joint_10",
+     "joint_02",
+     "joint_20"
+    ]
+   },
+   {
+    "action": "JUMP_AF",
+    "score": 0.281,
+    "frame_diff": 108,
+    "clip_bones": [
+     "joint_04",
+     "joint_07",
+     "joint_10",
+     "joint_00"
+    ],
+    "old_bones": [
+     "joint_04",
+     "joint_10",
+     "joint_02",
+     "joint_20"
+    ]
+   },
+   {
+    "action": "JUMP_F",
+    "score": 0.242,
+    "frame_diff": 78,
+    "clip_bones": [
+     "joint_04",
+     "joint_07",
+     "joint_10",
+     "joint_00"
+    ],
+    "old_bones": [
+     "joint_04",
+     "joint_10",
+     "joint_20",
+     "joint_06"
+    ]
+   }
+  ]
+ },
+ "appear2": {
+  "frames": 119,
+  "matches": [
+   {
+    "action": "FALL_AIR",
+    "score": 0.283,
+    "frame_diff": 108,
+    "clip_bones": [
+     "joint_04",
+     "joint_07",
+     "joint_10",
+     "joint_00"
+    ],
+    "old_bones": [
+     "joint_04",
+     "joint_10",
+     "joint_15",
+     "joint_16"
+    ]
+   },
+   {
+    "action": "FALL",
+    "score": 0.281,
+    "frame_diff": 108,
+    "clip_bones": [
+     "joint_04",
+     "joint_07",
+     "joint_10",
+     "joint_00"
+    ],
+    "old_bones": [
+     "joint_04",
+     "joint_10",
+     "joint_02",
+     "joint_20"
+    ]
+   },
+   {
+    "action": "JUMP_AB",
+    "score": 0.281,
+    "frame_diff": 108,
+    "clip_bones": [
+     "joint_04",
+     "joint_07",
+     "joint_10",
+     "joint_00"
+    ],
+    "old_bones": [
+     "joint_04",
+     "joint_10",
+     "joint_02",
+     "joint_20"
+    ]
+   },
+   {
+    "action": "JUMP_AF",
+    "score": 0.281,
+    "frame_diff": 108,
+    "clip_bones": [
+     "joint_04",
+     "joint_07",
+     "joint_10",
+     "joint_00"
+    ],
+    "old_bones": [
+     "joint_04",
+     "joint_10",
+     "joint_02",
+     "joint_20"
+    ]
+   },
+   {
+    "action": "JUMP_F",
+    "score": 0.242,
+    "frame_diff": 78,
+    "clip_bones": [
+     "joint_04",
+     "joint_07",
+     "joint_10",
+     "joint_00"
+    ],
+    "old_bones": [
+     "joint_04",
+     "joint_10",
+     "joint_20",
+     "joint_06"
+    ]
+   }
+  ]
+ },
+ "css": {
+  "frames": 151,
+  "matches": [
+   {
+    "action": "TECH",
+    "score": 0.225,
+    "frame_diff": 110,
+    "clip_bones": [
+     "joint_09",
+     "joint_03",
+     "joint_00",
+     "joint_19"
+    ],
+    "old_bones": [
+     "joint_00",
+     "joint_12",
+     "joint_10",
+     "joint_04"
+    ]
+   },
+   {
+    "action": "PUPPET_REVIVE",
+    "score": 0.221,
+    "frame_diff": 30,
+    "clip_bones": [
+     "joint_09",
+     "joint_03",
+     "joint_00",
+     "joint_19"
+    ],
+    "old_bones": [
+     "joint_15",
+     "joint_20",
+     "joint_23",
+     "joint_18"
+    ]
+   },
+   {
+    "action": "PUPPET_FALL",
+    "score": 0.217,
+    "frame_diff": 80,
+    "clip_bones": [
+     "joint_09",
+     "joint_03",
+     "joint_00",
+     "joint_19"
+    ],
+    "old_bones": [
+     "joint_04",
+     "joint_10",
+     "joint_18",
+     "joint_15"
+    ]
+   },
+   {
+    "action": "DOWNBOUNCE_U",
+    "score": 0.214,
+    "frame_diff": 124,
+    "clip_bones": [
+     "joint_09",
+     "joint_03",
+     "joint_00",
+     "joint_19"
+    ],
+    "old_bones": [
+     "joint_04",
+     "joint_10",
+     "joint_05",
+     "joint_15"
+    ]
+   },
+   {
+    "action": "IDLE",
+    "score": 0.209,
+    "frame_diff": 90,
+    "clip_bones": [
+     "joint_09",
+     "joint_03",
+     "joint_00",
+     "joint_19"
+    ],
+    "old_bones": [
+     "joint_11",
+     "joint_05",
+     "joint_10",
+     "joint_04"
+    ]
+   }
+  ]
+ },
+ "idp": {
+  "frames": 121,
+  "matches": [
+   {
+    "action": "FALL",
+    "score": 0.898,
+    "frame_diff": 110,
+    "clip_bones": [
+     "joint_10",
+     "joint_04",
+     "joint_14",
+     "joint_07"
+    ],
+    "old_bones": [
+     "joint_04",
+     "joint_10",
+     "joint_02",
+     "joint_20"
+    ]
+   },
+   {
+    "action": "JUMP_AB",
+    "score": 0.898,
+    "frame_diff": 110,
+    "clip_bones": [
+     "joint_10",
+     "joint_04",
+     "joint_14",
+     "joint_07"
+    ],
+    "old_bones": [
+     "joint_04",
+     "joint_10",
+     "joint_02",
+     "joint_20"
+    ]
+   },
+   {
+    "action": "JUMP_AF",
+    "score": 0.898,
+    "frame_diff": 110,
+    "clip_bones": [
+     "joint_10",
+     "joint_04",
+     "joint_14",
+     "joint_07"
+    ],
+    "old_bones": [
+     "joint_04",
+     "joint_10",
+     "joint_02",
+     "joint_20"
+    ]
+   },
+   {
+    "action": "FALL_AIR",
+    "score": 0.771,
+    "frame_diff": 110,
+    "clip_bones": [
+     "joint_10",
+     "joint_04",
+     "joint_14",
+     "joint_07"
+    ],
+    "old_bones": [
+     "joint_04",
+     "joint_10",
+     "joint_15",
+     "joint_16"
+    ]
+   },
+   {
+    "action": "CLAP",
+    "score": 0.68,
+    "frame_diff": 0,
+    "clip_bones": [
+     "joint_10",
+     "joint_04",
+     "joint_14",
+     "joint_07"
+    ],
+    "old_bones": [
+     "joint_10",
+     "joint_04",
+     "joint_06",
+     "joint_12"
+    ]
+   }
+  ]
+ }
+}

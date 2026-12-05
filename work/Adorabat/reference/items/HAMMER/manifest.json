@@ -1,0 +1,152 @@
+{
+ "costumes": 1,
+ "joints": [
+  {
+   "index": 0,
+   "parent": null,
+   "depth": 0
+  },
+  {
+   "index": 1,
+   "parent": 0,
+   "depth": 1
+  }
+ ],
+ "materials": {
+  "mat_000": {
+   "kind": "tex",
+   "images": [
+    "textures/mat_000.png"
+   ],
+   "palettes": [
+    "textures/mat_000.png"
+   ],
+   "costumes": [
+    "textures/mat_000.png"
+   ],
+   "costume_map": [
+    [
+     0,
+     0
+    ]
+   ],
+   "size": [
+    8,
+    24
+   ],
+   "tile_size": [
+    32,
+    24
+   ],
+   "fmt": 2,
+   "siz": 0,
+   "format": "CI4",
+   "wrap": {
+    "s": "mirror",
+    "t": "clamp",
+    "mask_s": 3,
+    "mask_t": 5,
+    "clamp_s": 4.0
+   },
+   "state": [
+    [
+     "D9FDF9FF",
+     "00020400"
+    ],
+    [
+     "E3001001",
+     "00008000"
+    ],
+    [
+     "FC127EAC",
+     "F0FFF238"
+    ]
+   ],
+   "palette_colors": 16,
+   "image_source": "inline",
+   "palette_source": "inline",
+   "image_addrs": [
+    8944
+   ],
+   "palette_addrs": [
+    8904
+   ]
+  },
+  "mat_001": {
+   "kind": "prim",
+   "images": [],
+   "palettes": [],
+   "costumes": [],
+   "costume_map": [],
+   "color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "state": [
+    [
+     "D9FDF9FF",
+     "00020400"
+    ],
+    [
+     "DB0A0000",
+     "FE800000"
+    ],
+    [
+     "DB0A0004",
+     "FE800000"
+    ],
+    [
+     "DB0A0018",
+     "FE800000"
+    ],
+    [
+     "DB0A001C",
+     "FE800000"
+    ],
+    [
+     "E3001001",
+     "00000000"
+    ],
+    [
+     "FCFFFEAC",
+     "F0FE7838"
+    ]
+   ]
+  }
+ },
+ "objects": {
+  "hi_j01": {
+   "joint": 1,
+   "triangles": 24,
+   "draw_order": [
+    "mat_000",
+    "mat_001"
+   ],
+   "detail": "hi"
+  }
+ },
+ "model_parts": [],
+ "expressions": [],
+ "attributes_offset": 884,
+ "character_sha1": "0467310f46da72064f131cd4fa50c3a0e84441fa",
+ "tex_flip_v": true,
+ "tex_layout": 2,
+ "object": {
+  "attr": 884,
+  "single_file": false,
+  "dl_only": false,
+  "kind": "item",
+  "rom_file": 251,
+  "model_file": 86,
+  "name": "HAMMER"
+ },
+ "lights": {
+  "light": "FFFFFF",
+  "shadow": "808080"
+ },
+ "mobj_order": {
+  "hi": {}
+ }
+}

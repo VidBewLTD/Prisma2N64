@@ -1,0 +1,228 @@
+{
+ "costumes": 1,
+ "joints": [
+  {
+   "index": 0,
+   "parent": null,
+   "depth": 0
+  },
+  {
+   "index": 1,
+   "parent": 0,
+   "depth": 1
+  }
+ ],
+ "materials": {
+  "mat_000": {
+   "kind": "tex",
+   "images": [
+    "textures/mat_000.png"
+   ],
+   "palettes": [
+    "textures/mat_000.png"
+   ],
+   "costumes": [
+    "textures/mat_000.png"
+   ],
+   "costume_map": [
+    [
+     0,
+     0
+    ]
+   ],
+   "size": [
+    16,
+    8
+   ],
+   "tile_size": [
+    16,
+    80
+   ],
+   "fmt": 2,
+   "siz": 0,
+   "format": "CI4",
+   "wrap": {
+    "s": "clamp",
+    "t": "repeat",
+    "mask_s": 4,
+    "mask_t": 3,
+    "clamp_t": 10.0
+   },
+   "state": [
+    [
+     "D9FDF9FF",
+     "00020000"
+    ],
+    [
+     "E3001001",
+     "00008000"
+    ],
+    [
+     "FC127E24",
+     "FFFFF3F9"
+    ]
+   ],
+   "palette_colors": 48,
+   "image_source": "inline",
+   "palette_source": "inline",
+   "image_addrs": [
+    15232
+   ],
+   "palette_addrs": [
+    14984
+   ]
+  },
+  "mat_001": {
+   "kind": "tex",
+   "images": [
+    "textures/mat_001.png"
+   ],
+   "palettes": [
+    "textures/mat_001.png"
+   ],
+   "costumes": [
+    "textures/mat_001.png"
+   ],
+   "costume_map": [
+    [
+     0,
+     0
+    ]
+   ],
+   "size": [
+    16,
+    8
+   ],
+   "tile_size": [
+    32,
+    96
+   ],
+   "fmt": 2,
+   "siz": 0,
+   "format": "CI4",
+   "wrap": {
+    "s": "mirror",
+    "t": "repeat",
+    "mask_s": 4,
+    "mask_t": 3,
+    "clamp_s": 2.0,
+    "clamp_t": 12.0
+   },
+   "state": [
+    [
+     "D9FDF9FF",
+     "00020400"
+    ],
+    [
+     "E3001001",
+     "00008000"
+    ],
+    [
+     "FC127E24",
+     "FFFFF3F9"
+    ]
+   ],
+   "palette_colors": 48,
+   "image_source": "inline",
+   "palette_source": "inline",
+   "image_addrs": [
+    15160
+   ],
+   "palette_addrs": [
+    14984
+   ]
+  },
+  "mat_002": {
+   "kind": "tex",
+   "images": [
+    "textures/mat_002.png"
+   ],
+   "palettes": [
+    "textures/mat_002.png"
+   ],
+   "costumes": [
+    "textures/mat_002.png"
+   ],
+   "costume_map": [
+    [
+     0,
+     0
+    ]
+   ],
+   "size": [
+    16,
+    8
+   ],
+   "tile_size": [
+    16,
+    8
+   ],
+   "fmt": 2,
+   "siz": 0,
+   "format": "CI4",
+   "wrap": {
+    "s": "clamp",
+    "t": "clamp",
+    "mask_s": 4,
+    "mask_t": 3
+   },
+   "state": [
+    [
+     "D9FDF9FF",
+     "00020000"
+    ],
+    [
+     "E3001001",
+     "00008000"
+    ],
+    [
+     "FC127E24",
+     "FFFFF3F9"
+    ]
+   ],
+   "palette_colors": 48,
+   "image_source": "inline",
+   "palette_source": "inline",
+   "image_addrs": [
+    15088
+   ],
+   "palette_addrs": [
+    14984
+   ]
+  }
+ },
+ "objects": {
+  "hi_j01": {
+   "joint": 1,
+   "triangles": 13,
+   "draw_order": [
+    "mat_000",
+    "mat_001",
+    "mat_002"
+   ],
+   "detail": "hi"
+  }
+ },
+ "model_parts": [],
+ "expressions": [],
+ "attributes_offset": 616,
+ "character_sha1": "0467310f46da72064f131cd4fa50c3a0e84441fa",
+ "tex_flip_v": true,
+ "tex_layout": 2,
+ "object": {
+  "attr": 616,
+  "single_file": false,
+  "dl_only": false,
+  "kind": "item",
+  "rom_file": 251,
+  "model_file": 86,
+  "name": "LGUN"
+ },
+ "lights": {
+  "light": "FFFFFF",
+  "shadow": "808080"
+ },
+ "mobj_order": {
+  "hi": {}
+ }
+}

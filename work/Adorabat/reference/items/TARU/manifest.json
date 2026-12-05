@@ -1,0 +1,174 @@
+{
+ "costumes": 1,
+ "joints": [
+  {
+   "index": 0,
+   "parent": null,
+   "depth": 0
+  },
+  {
+   "index": 1,
+   "parent": 0,
+   "depth": 1
+  }
+ ],
+ "materials": {
+  "mat_000": {
+   "kind": "tex",
+   "images": [
+    "textures/mat_000.png"
+   ],
+   "palettes": [
+    "textures/mat_000.png"
+   ],
+   "costumes": [
+    "textures/mat_000.png"
+   ],
+   "costume_map": [
+    [
+     0,
+     0
+    ]
+   ],
+   "size": [
+    32,
+    32
+   ],
+   "tile_size": [
+    32,
+    32
+   ],
+   "fmt": 2,
+   "siz": 0,
+   "format": "CI4",
+   "wrap": {
+    "s": "clamp",
+    "t": "clamp",
+    "mask_s": 5,
+    "mask_t": 5
+   },
+   "state": [
+    [
+     "D9FDF9FF",
+     "00020400"
+    ],
+    [
+     "E3001001",
+     "00008000"
+    ],
+    [
+     "FC127E24",
+     "FFFFF3F9"
+    ]
+   ],
+   "palette_colors": 16,
+   "image_source": "inline",
+   "palette_source": "inline",
+   "image_addrs": [
+    27712
+   ],
+   "palette_addrs": [
+    27152
+   ]
+  },
+  "mat_001": {
+   "kind": "tex",
+   "images": [
+    "textures/mat_001.png"
+   ],
+   "palettes": [
+    "textures/mat_001.png"
+   ],
+   "costumes": [
+    "textures/mat_001.png"
+   ],
+   "costume_map": [
+    [
+     0,
+     0
+    ]
+   ],
+   "size": [
+    32,
+    32
+   ],
+   "tile_size": [
+    64,
+    32
+   ],
+   "fmt": 2,
+   "siz": 0,
+   "format": "CI4",
+   "wrap": {
+    "s": "repeat",
+    "t": "clamp",
+    "mask_s": 5,
+    "mask_t": 5
+   },
+   "state": [
+    [
+     "D9FDF9FF",
+     "00020400"
+    ],
+    [
+     "DB0A0000",
+     "FFFEFF00"
+    ],
+    [
+     "DB0A0004",
+     "FFFEFF00"
+    ],
+    [
+     "E3001001",
+     "00008000"
+    ],
+    [
+     "FC127E24",
+     "FFFFF3F9"
+    ]
+   ],
+   "palette_colors": 16,
+   "image_source": "inline",
+   "palette_source": "inline",
+   "image_addrs": [
+    27192
+   ],
+   "palette_addrs": [
+    27112
+   ]
+  }
+ },
+ "objects": {
+  "hi_j01": {
+   "joint": 1,
+   "triangles": 26,
+   "draw_order": [
+    "mat_000",
+    "mat_001"
+   ],
+   "detail": "hi"
+  }
+ },
+ "model_parts": [],
+ "expressions": [],
+ "attributes_offset": 1588,
+ "character_sha1": "0467310f46da72064f131cd4fa50c3a0e84441fa",
+ "tex_flip_v": true,
+ "tex_layout": 2,
+ "object": {
+  "attr": 1588,
+  "single_file": false,
+  "dl_only": false,
+  "kind": "item",
+  "rom_file": 251,
+  "model_file": 86,
+  "name": "TARU"
+ },
+ "lights": {
+  "light": "FFFFFF",
+  "shadow": "808080"
+ },
+ "mobj_order": {
+  "hi": {}
+ }
+}
