@@ -118,27 +118,6 @@ def read_binary(data: bytes) -> tuple[int, Node]:
     version = r.u32()
     big = version >= 7500
 
-    def read_node():
-        if big:
-            end, nprops, plen = r.u64(), r.u64(), r.u64()
-            nlen = r.u8()
-        else:
-            end, nprops, plen = r.u32(), r.u32(), r.u32()
-            nlen = r.u8()
-        if end == 0:
-            return None
-        name = r.bytes(nlen).decode("ascii", "replace")
-        node = Node(name)
-        for _ in range(nprops):
-            node.props.append(_read_prop(r))
-        while r.p < end:
-            child = read_node()
-            if child is None:
-                break
-            node.children.append(child)
-        r.p = end
-        return node
-
     root = Node("<root>")
     stack = []
 
@@ -179,45 +158,96 @@ def read_binary(data: bytes) -> tuple[int, Node]:
     return version, root
 
 
+def _strip_comment(line: str) -> str:
+    """Drop a `;` comment that is not inside a quoted string."""
+    out, quote = [], None
+    for ch in line:
+        if quote:
+            out.append(ch)
+            if ch == quote:
+                quote = None
+        elif ch in "\"'":
+            quote = ch
+            out.append(ch)
+        elif ch == ";":
+            break
+        else:
+            out.append(ch)
+    return "".join(out)
+
+
+def _split_values(text: str) -> list[str]:
+    """Split a comma-separated FBX value list, keeping quoted strings intact."""
+    out, buf, quote = [], [], None
+    for ch in text:
+        if quote:
+            buf.append(ch)
+            if ch == quote:
+                quote = None
+        elif ch in "\"'":
+            quote = ch
+            buf.append(ch)
+        elif ch == ",":
+            out.append("".join(buf).strip())
+            buf = []
+        else:
+            buf.append(ch)
+    tail = "".join(buf).strip()
+    if tail:
+        out.append(tail)
+    return [v for v in out if v != ""]
+
+
+def _ascii_value(tok: str):
+    if len(tok) >= 2 and tok[0] == tok[-1] and tok[0] in "\"'":
+        return tok[1:-1].replace('\\"', '"')
+    try:
+        return int(tok)
+    except ValueError:
+        pass
+    try:
+        return float(tok)
+    except ValueError:
+        return tok
+
+
 def read_ascii(data: bytes) -> Node:
-    import re
-    text = data.decode("utf-8", "replace")
-    tokens = re.findall(r'"(?:[^"\\]|\\.)*"|[{}]|[^\s{}"]+', text)
-    pos = 0
+    """Read an ASCII FBX (6.x or 7.x) into the same tree the binary reader builds.
 
-    def parse_obj(stop_at_brace=False):
-        nonlocal pos
-        out = []
-        while pos < len(tokens):
-            tok = tokens[pos]
-            pos += 1
-            if tok == "}":
-                return out
-            if tok == "{":
-                out.append(parse_obj(True))
-            else:
-                out.append(tok)
-        return out
-
-    raw = parse_obj()
-    # ASCII FBX: [Name, prop, prop, { children }]
-    def conv(x):
-        if isinstance(x, list) and x and isinstance(x[0], str) and not x[0].startswith('"'):
-            n = Node(x[0])
-            for item in x[1:]:
-                if isinstance(item, list):
-                    n.children.append(conv(item))
-                else:
-                    n.props.append(item)
-            return n
-        if isinstance(x, list):
-            return [conv(i) for i in x]
-        return x
+    ASCII FBX is line oriented: one record per line, `Name: value, value {` opening a
+    block, and a lone `}` closing it. A long value list (Key, Matrix) is wrapped over
+    several lines with the continuation starting at a comma, so those are joined before
+    parsing. Properties are `Property:` in 6.x and `P:` in 7.x; both are kept by their
+    own name here and resolved by the caller.
+    """
+    logical: list[str] = []
+    for raw in data.decode("utf-8", "replace").splitlines():
+        line = _strip_comment(raw).strip()
+        if not line:
+            continue
+        if line.startswith(",") and logical:
+            logical[-1] += line
+            continue
+        logical.append(line)
 
     root = Node("<root>")
-    for item in raw:
-        if isinstance(item, list):
-            root.children.append(conv(item))
+    stack = [root]
+    for line in logical:
+        if line == "}":
+            if len(stack) > 1:
+                stack.pop()
+            continue
+        opens = line.endswith("{")
+        if opens:
+            line = line[:-1].rstrip()
+        if ":" not in line:
+            continue
+        name, rest = line.split(":", 1)
+        node = Node(name.strip())
+        node.props = [_ascii_value(v) for v in _split_values(rest)]
+        stack[-1].children.append(node)
+        if opens:
+            stack.append(node)
     return root
 
 
@@ -241,6 +271,38 @@ def decode_name(prop) -> str:
     return prop.split("\x00")[0]
 
 
+def _version(root, ver):
+    """`7.4` from the binary header, or from FBXHeaderExtension in an ASCII 6.x file."""
+    raw = ver
+    if raw is None:
+        ext = root.first("FBXHeaderExtension")
+        node = ext.first("FBXVersion") if ext is not None else None
+        if node is not None and node.props:
+            raw = node.props[0]
+    if raw is None:
+        return "?"
+    text = str(int(raw))
+    minor = text[1:].rstrip("0") or "0"     # 6100 -> 6.1, 7400 -> 7.4
+    return f"{text[0]}.{minor}" if len(text) > 1 else text
+
+
+def _model_name(model):
+    """The model's name: props[1] in FBX 7.x, props[0] in FBX 6.x (where props[1] is the type)."""
+    if len(model.props) > 2:
+        return decode_name(model.props[1])
+    return decode_name(model.props[0]) if model.props else "?"
+
+
+def _model_type(model):
+    """`LimbNode`/`Mesh`: props[2] in FBX 7.x, a `Type:` child in FBX 6.x."""
+    if len(model.props) > 2:
+        return model.props[2]
+    if len(model.props) == 2:
+        return model.props[1]               # FBX 6.x: Model: "name", "Limb"
+    node = model.first("Type")
+    return node.props[0] if node is not None and node.props else None
+
+
 def main(paths):
     for p in paths:
         path = Path(p)
@@ -248,26 +310,38 @@ def main(paths):
         objs = root.first("Objects")
         conns = root.first("Connections")
         print("=" * 100)
-        print(f"FILE: {path.name}  |  {kind} FBX 7.{ver}  |  {path.stat().st_size:,} bytes")
+        print(f"FILE: {path.name}  |  {kind} FBX {_version(root, ver)}  |  {path.stat().st_size:,} bytes")
         if objs is None:
             print("  !! no Objects node")
             continue
         models = objs.find("Model")
         geoms = objs.find("Geometry")
         deformers = objs.find("Deformer")
-        stacks = root.first("AnimationStack")
+        stacks = (objs.find("AnimationStack") or root.first("AnimationStack")
+                  or root.first("Definitions"))
         print(f"  Models={len(models)} Geometries={len(geoms)} Deformers={len(deformers)}")
-        bones = [m for m in models if len(m.props) > 2 and m.props[2] == "LimbNode"]
-        meshes = [m for m in models if len(m.props) > 2 and m.props[2] == "Mesh"]
+        bones = [m for m in models if _model_type(m) in ("Limb", "LimbNode")]
+        meshes = [m for m in models if _model_type(m) == "Mesh"]
         print(f"  LimbNodes/Bones={len(bones)} MeshModels={len(meshes)}")
-        if stacks:
-            print("  AnimStacks:", [decode_name(s.props[1]) if len(s.props) > 1 else "?" for s in stacks.children])
+        takes = root.first("Takes")
+        if takes is not None:
+            names = [decode_name(t.props[0]) if t.props else "" for t in takes.children]
+        elif stacks is not None:
+            names = [decode_name(s.props[1]) if len(s.props) > 1 else "" for s in stacks.children]
+        else:
+            names = []
+        if names:
+            print("  AnimStacks:", [n or "?" for n in names if n])
         if conns:
-            # map id -> children ids for hierarchy
+            # child model -> parent model (6.x also connects each model to its skin
+            # clusters and to Model::Scene; those links are not the hierarchy)
             parents = {}
+            model_keys = {m.props[0] for m in models}
             for c in conns.children:
-                if c.name == "C" and len(c.props) >= 3 and c.props[0] == "OO":
-                    parents[c.props[2]] = c.props[1]
+                if c.name not in ("C", "Connect") or len(c.props) < 3 or c.props[0] != "OO":
+                    continue
+                if c.props[1] in model_keys and c.props[2] in model_keys:
+                    parents[c.props[1]] = c.props[2]
             id2model = {m.props[0]: m for m in models}
             print("  --- bone hierarchy ---")
             def depth(mid):
@@ -278,14 +352,17 @@ def main(paths):
                 return d
             for m in bones:
                 mid = m.props[0]
-                nm = decode_name(m.props[1])
+                nm = _model_name(m).split("::")[-1]
                 par = parents.get(mid)
-                pname = decode_name(id2model[par].props[1]) if par in id2model else "-"
+                pname = (_model_name(id2model[par]).split("::")[-1]
+                         if par in id2model else "-")
                 print("   " + "  " * depth(mid) + f"{nm}   (parent: {pname})")
 
 
 if __name__ == "__main__":
     args = sys.argv[1:]
     if not args:
-        args = [str(p) for p in Path(r"C:\Users\Bluey\Downloads\smash bros stuff").glob("*.fbx")]
+        args = sorted(str(p) for p in Path.cwd().glob("*.fbx"))
+    if not args:
+        raise SystemExit("usage: fbx_probe.py FILE.fbx [FILE.fbx ...]")
     main(args)

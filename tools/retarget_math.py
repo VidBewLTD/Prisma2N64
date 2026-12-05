@@ -112,6 +112,63 @@ def retarget_frame(rest_w, rest_local, parent_of, order, mapping, src_world, sca
     return out
 
 
+def retarget_frame_rotational(rest_w, rest_local, parent_of, order, mapping, src_world,
+                              scale, align=None, pos_bones=()):
+    """One frame onto a rig that is proportioned differently from the source.
+
+    retarget_frame() moves every bone to where the source's corresponding joint went,
+    which only looks right between rigs of the same build: a short-armed character
+    playing a long-armed one's animation has its hands dragged out to the source's hand
+    positions. Here each bone takes the source's world *rotation* and keeps the offset
+    it has on its own rig, so the pose is carried by joint angles and every limb keeps
+    its own length. Only `pos_bones` (the root chain) take the source's displacement,
+    which is what makes a jump or a walk travel.
+
+    Same arguments as retarget_frame(), except that pos_bones lists the bones whose
+    translation is driven by the source rather than by their rest offset.
+    """
+    align = np.eye(3) if align is None else np.asarray(align, float)
+    pos_bones = set(pos_bones)
+    anim = {}
+    for b in order:
+        p = parent_of.get(b)
+        Wp = anim.get(p)
+        m = mapping.get(b)
+        Wa = src_world.get(b) if m is not None else None
+        if Wa is None:
+            # not driven by the source: ride along with the parent at its rest offset
+            if Wp is not None and b in rest_local:
+                anim[b] = Wp @ compose(*rest_local[b])
+            else:
+                anim[b] = rest_w[b]
+            continue
+        W0 = np.asarray(m["rest_world"], float)
+        delta_rot = (align @ rotation_of(Wa[:3, :3]) @ rotation_of(W0[:3, :3]).T @ align.T)
+        k = uniform_scale(Wa[:3, :3]) / max(uniform_scale(W0[:3, :3]), 1e-9)
+        if abs(k - 1.0) < 1e-3:
+            k = 1.0
+        rest_scale = uniform_scale(rest_w[b][:3, :3])
+        if b in pos_bones:
+            pos = rest_w[b][:3, 3] + align @ (Wa[:3, 3] - W0[:3, 3]) * scale
+        elif Wp is not None and b in rest_local:
+            pos = Wp[:3, 3] + rotation_of(Wp[:3, :3]) @ np.asarray(rest_local[b][0], float)
+        else:
+            pos = rest_w[b][:3, 3]
+        Wt = np.eye(4)
+        Wt[:3, :3] = delta_rot @ rotation_of(rest_w[b][:3, :3]) * (rest_scale * k)
+        Wt[:3, 3] = pos
+        anim[b] = Wt
+
+    out = {}
+    for b in order:
+        p = parent_of.get(b)
+        if p is not None and p in anim:
+            out[b] = np.linalg.inv(anim[p]) @ anim[b]
+        else:
+            out[b] = anim[b]
+    return out
+
+
 def source_worlds(sample_local, parent_map, nodes, t):
     """Animated world matrices of `nodes`, walking the whole glTF node tree.
 

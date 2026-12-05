@@ -195,10 +195,10 @@ class Gltf:
         return np.array(rt, float), np.array(rq, float), np.array(rs, float)
 
     def world_at(self, i, t):
-        t, q, s = self.local_at(i, t)
+        rt, q, s = self.local_at(i, t)
         M = np.eye(4)
         M[:3, :3] = quat_to_mat(q) @ np.diag(s)
-        M[:3, 3] = t
+        M[:3, 3] = rt
         if i in self.parent:
             M = self.world_at(self.parent[i], t) @ M
         return M
