@@ -11,8 +11,9 @@ Run inside Blender with the exported Adorabat scene open:
 Each clip is matched onto the fighter rig by tools/bone_map.py (geometry + topology,
 not joint names or order) and baked in world space, so clips from a rig that does not
 match the original Adorabat export still convert. The map is built from the first clip
-and written to <out>/mapping.json; pass --map to reuse a vetted one, or --retarget
-local for the original Adorabat-only path.
+and written to <out>/mapping.json; pass --map to reuse one vetted map, --maps to bake
+each clip with its own from a folder (<dir>/<clip>.json, as map_folder.py writes them),
+or --retarget local for the original Adorabat-only path.
 
 Each clip's motion flags normally have to match the action that will play it.
 Clips whose stem names an existing action (appear1, appear2, css, ...) take that
@@ -110,7 +111,10 @@ def main():
     ap.add_argument("--fps", type=int, default=60)
     ap.add_argument("--no-verify", action="store_true")
     ap.add_argument("--fbx-dir", help="also bake each clip to <dir>/<clip>.fbx")
-    ap.add_argument("--map", help="bone map JSON from bone_map.py (default: auto-build)")
+    mg = ap.add_mutually_exclusive_group()
+    mg.add_argument("--map", help="one bone map JSON for every clip (default: auto-build)")
+    mg.add_argument("--maps", metavar="DIR",
+                    help="folder of per-clip maps, <clip>.json (map_folder.py output)")
     ap.add_argument("--map-source", help="clip used to build the bone map (default: first clip)")
     ap.add_argument("--target-model", help="fighter model.gltf (default: <export-dir>/model.gltf)")
     ap.add_argument("--retarget", choices=("world", "local"), default="world")
@@ -128,8 +132,20 @@ def main():
                    glob.glob(os.path.join(args.clips, "*.glb")))
 
     bone_map_obj = None
+    per_clip_maps = None
+    stems = [os.path.splitext(os.path.basename(p))[0] for p in clips]
+
     if args.retarget == "world":
-        if args.map:
+        if args.maps:
+            maps_dir = os.path.normpath(os.path.abspath(args.maps))
+            missing = [s for s in stems
+                       if not os.path.isfile(os.path.join(maps_dir, s + ".json"))]
+            if missing:
+                raise SystemExit(f"[convert] no map in {maps_dir} for {len(missing)} "
+                                 f"clip(s): {', '.join(missing)}")
+            per_clip_maps = {s: os.path.join(maps_dir, s + ".json") for s in stems}
+            print(f"[convert] {len(per_clip_maps)} per-clip maps from {maps_dir}")
+        elif args.map:
             bone_map_obj = json.load(open(args.map, encoding="utf-8"))
         else:
             source = args.map_source or (clips[0] if clips else None)
@@ -148,6 +164,18 @@ def main():
                       f"{', '.join(bone_map_obj['unmapped'])}")
 
     PR_RETARGETER = PR.Retargeter(export_dir, fps=args.fps, mapping=bone_map_obj)
+    retargeters = {}
+
+    def retargeter_for(stem):
+        """The map this clip is baked with: its own under --maps, else the shared one."""
+        if per_clip_maps is None:
+            return PR_RETARGETER
+        mpath = per_clip_maps[stem]
+        if mpath not in retargeters:
+            retargeters[mpath] = PR.Retargeter(
+                export_dir, fps=args.fps,
+                mapping=json.load(open(mpath, encoding="utf-8")))
+        return retargeters[mpath]
 
     rows = []
     for path in clips:
@@ -155,28 +183,30 @@ def main():
         target, flags, loop = resolve(stem, manifest, mapping, default_flags)
         if loop is None:
             loop = detect_loop(Gltf(path), args.fps)
+        rt = retargeter_for(stem)
         g = Gltf(path)
         try:
-            act, nframes, intended = PR_RETARGETER.build(g, f"prisma_{norm(stem)}", loop=loop,
-                                                         flags=flags)
+            act, nframes, intended = rt.build(g, f"prisma_{norm(stem)}", loop=loop,
+                                              flags=flags)
         except Exception as e:                       # noqa: BLE001 - report and keep going
             print(f"[convert] {stem}: FAILED to build: {e}")
             rows.append(dict(clip=stem, error=str(e)))
             continue
         err = None
         if not args.no_verify:
-            err, bad = PR_RETARGETER.verify(act, intended)
+            err, bad = rt.verify(act, intended)
         out = os.path.join(out_dir, stem + ".bin")
         written, frames, size = PR.AS.save_bin(act, out, export_dir, flags, loop=loop)
         fbx = None
         if args.fbx_dir:
             fbx = os.path.join(os.path.normpath(os.path.abspath(args.fbx_dir)), stem + ".fbx")
             try:
-                PR_RETARGETER.export_fbx(act, fbx, nframes)
+                rt.export_fbx(act, fbx, nframes)
             except SystemExit as exc:
                 print(f"[convert] {stem}: FBX export failed: {exc}")
                 fbx = None
         row = dict(clip=stem, source=path, out=out, target=target, action=act.name,
+                   bone_map=(per_clip_maps[stem] if per_clip_maps else args.map),
                    frames=nframes, flags=f"0x{flags:08X}", play_flags=f"0x{written:08X}",
                    loop=bool(loop), bytes=size, saved_frames=frames, fbx=fbx,
                    verify=None if err is None else round(float(err), 8))
