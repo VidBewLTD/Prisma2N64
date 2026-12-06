@@ -585,12 +585,12 @@ def _selftest_retarget_cancel():
 
     Same rigs as _selftest_retarget_inherit(), but the parent's middle key varies by
     only 1% per axis ([2.02, 1.98, 2.0]), leaving the 45-degree child 0.82% shear in
-    its closest diagonal fit, inside UNMATCHED_TOL. Cancelling only an exact fit would
-    cancel at the uniform ends (0.5 local scale) and inherit in the middle (1.0): a
-    0.5 pop. With every frame inside the budget a per-frame choice would cancel here
-    too, so this clip proves the budget is really used and the bake follows the fit
-    on every frame without a branch flip; _selftest_retarget_inherit() is what
-    distinguishes the whole-clip pre-scan.
+    its closest diagonal fit, inside UNMATCHED_TOL. Cancelling only exact fits, frame
+    by frame, would cancel at the uniform ends (0.5 local scale) and inherit in the
+    middle (1.0): a 0.5 pop. With every frame inside the budget a per-frame choice
+    would cancel here too, so this clip proves the budget is really used and the bake
+    follows the fit on every frame without a branch flip;
+    _selftest_retarget_inherit() is what distinguishes the whole-clip pre-scan.
     """
     q45 = np.array([0.0, 0.0, np.sin(np.pi / 8), np.cos(np.pi / 8)])
     middle = [2.02, 1.98, 2.0]
