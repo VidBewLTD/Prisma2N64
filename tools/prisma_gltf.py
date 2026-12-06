@@ -89,6 +89,8 @@ class Gltf:
         self.parent = {c: i for i, n in enumerate(self.nodes) for c in n.get("children", [])}
         self.by_name = {n.get("name"): i for i, n in enumerate(self.nodes)}
         self._buf = {}
+        self._acc = {}                   # accessors are immutable: decode each once
+        self._chan = {}                  # (animation, node) -> samplers, decoded once
         self.anim = (j.get("animations") or [None])[0]
 
     def buffer(self, i):
@@ -105,21 +107,25 @@ class Gltf:
         return self._buf[i]
 
     def accessor(self, idx):
+        if idx in self._acc:
+            return self._acc[idx]
         acc = self.j["accessors"][idx]
         n = acc["count"]
         ncomp = _NC[acc["type"]]
         fmt, size = _CT[acc["componentType"]]
         if "bufferView" not in acc:
-            return np.zeros((n, ncomp))
-        bv = self.j["bufferViews"][acc["bufferView"]]
-        raw = self.buffer(bv["buffer"])
-        start = bv.get("byteOffset", 0) + acc.get("byteOffset", 0)
-        stride = bv.get("byteStride") or (ncomp * size)
-        out = np.empty((n, ncomp), float)
-        for k in range(n):
-            off = start + k * stride
-            vals = struct.unpack_from("<" + fmt * ncomp, raw, off)
-            out[k] = vals
+            out = np.zeros((n, ncomp))
+        else:
+            bv = self.j["bufferViews"][acc["bufferView"]]
+            raw = self.buffer(bv["buffer"])
+            start = bv.get("byteOffset", 0) + acc.get("byteOffset", 0)
+            stride = bv.get("byteStride") or (ncomp * size)
+            out = np.empty((n, ncomp), float)
+            for k in range(n):
+                off = start + k * stride
+                vals = struct.unpack_from("<" + fmt * ncomp, raw, off)
+                out[k] = vals
+        self._acc[idx] = out
         return out
 
     def rest_local(self, i):
@@ -132,12 +138,15 @@ class Gltf:
     def channels_for_node(self, ni):
         """{path: sampler} for node index ni in the first animation."""
         a = self.anim
+        key = (id(a), ni)
+        if key in self._chan:
+            return self._chan[key]
         out = {}
-        if not a:
-            return out
-        for ch in a["channels"]:
-            if ch["target"].get("node") == ni:
-                out[ch["target"]["path"]] = a["samplers"][ch["sampler"]]
+        if a:
+            for ch in a["channels"]:
+                if ch["target"].get("node") == ni:
+                    out[ch["target"]["path"]] = a["samplers"][ch["sampler"]]
+        self._chan[key] = out
         return out
 
     def channels(self, node_name):
