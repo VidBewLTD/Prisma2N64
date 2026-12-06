@@ -34,8 +34,10 @@ comparison one honest and two broken transfers, and the unmatched comparison an
 exact cancellation, an inheritance that should have cancelled, a shear-only
 inheritance, a partial cancellation, a uniform 45-degree case, a rotated-parent
 case, a fit inside the shear budget and a one-frame cancel/inherit pop; it fails
-unless every branch is classified correctly. An unmatched bone keeps its rest
-local rotation every frame (0.01 degrees).
+unless every branch is classified correctly. A synthetic uniform/anisotropic/
+uniform clip is also driven through retarget_take(), proving end to end that an
+unmatched 45-degree child keeps one branch and does not pop. An unmatched bone
+keeps its rest local rotation every frame (0.01 degrees).
 An unmatched bone cancels a matched ancestor's animated scale with a diagonal local
 scale when the fit's residual is within a 1% budget (uniform growth, aligned axes,
 or a small residual); the checker allows its world growth up to 2%, since a local
@@ -482,6 +484,88 @@ def _selftest_unmatched():
             uniform[1], rotated[1], inside_budget[1], over_budget[2], popped[1])
 
 
+def _selftest_retarget_take():
+    """End-to-end: a parent scale crossing uniform must not pop an unmatched bone.
+
+    The synthetic source animates its matched joint_2 local scale
+    [2,2,2] -> [3,1,2] -> [2,2,2]. The target adds an unmatched joint_3, a 45-degree
+    child of joint_2. At the uniform ends a diagonal cancellation is exact; at the
+    anisotropic middle the closest fit leaves 36.5% shear, so a per-frame policy
+    would cancel at the ends and inherit in the middle (a visible pop). retarget_take
+    must choose one branch for the clip; the worst residual is over the 1% budget,
+    so joint_3 keeps its rest local scale and rotation on every frame.
+    """
+    q45 = np.array([0.0, 0.0, np.sin(np.pi / 8), np.cos(np.pi / 8)])
+    ident = np.array([0.0, 0.0, 0.0, 1.0])
+
+    def rig(name, count, q3=None):
+        class Rig:
+            pass
+        r = Rig()
+        r.name = name
+        r.names = [f"joint_{i}" for i in range(count)]
+        r.order = list(range(count))
+        r.parent = {i: i - 1 for i in range(1, count)}
+        r.rest_t = {i: (np.zeros(3) if i == 0 else np.array([2.0, 0.0, 0.0]))
+                    for i in range(count)}
+        r.rest_q = {i: ident.copy() for i in range(count)}
+        if q3 is not None:
+            r.rest_q[3] = q3
+        r.rest_s = {i: np.ones(3) for i in range(count)}
+        r.rest_euler = {i: np.zeros(3) for i in range(count)}
+        r.rotation_order = {i: 0 for i in range(count)}
+        r.rest_world = RM.rest_worlds(
+            {i: (r.rest_t[i], r.rest_q[i], r.rest_s[i]) for i in range(count)},
+            r.parent, r.order)
+        return r
+
+    src = rig("Synthetic Source", 3)
+    tgt = rig("Synthetic Target", 4, q45)
+    key_times = np.array([0.0, 0.5, 1.0])
+    keys = {}
+    for axis, values in ((0, [2.0, 3.0, 2.0]),
+                         (1, [2.0, 1.0, 2.0]),
+                         (2, [2.0, 2.0, 2.0])):
+        keys[(2, "S", axis)] = (key_times, np.array(values, float))
+    fps = 30
+    try:
+        channels, info = FT.retarget_take(src, FT.Take("scale-crossing", keys, 1.0),
+                                          tgt, fps=fps)
+    except (SystemExit, Exception) as exc:         # noqa: BLE001 - report, not crash
+        return [f"retarget_take failed: {exc}"], 0.0, 0.0
+
+    def channel(bone, path):
+        for b, prop, times, values in channels:
+            if b == bone and prop == path:
+                return np.asarray(times, float), np.asarray(values, float)
+        raise AssertionError(f"no {path} channel for joint_{bone}")
+
+    try:
+        _, parent_s = channel(2, "scale")
+        _, child_s = channel(3, "scale")
+        _, child_q = channel(3, "rotation")
+    except AssertionError as exc:
+        return [str(exc)], 0.0, 0.0
+    parent_span = float(np.ptp(parent_s, axis=0).max())
+    child_span = float(np.ptp(child_s, axis=0).max())
+    problems = []
+    if info["pairs"] != 3:
+        problems.append(f"the synthetic clip matched {info['pairs']} of 3 source joints")
+    if parent_span < 0.5:
+        problems.append("the synthetic parent scale did not cross uniform")
+    mid = fps // 2
+    if (not np.allclose(parent_s[0], [2.0, 2.0, 2.0], atol=1e-9)
+            or not np.allclose(parent_s[mid], [3.0, 1.0, 2.0], atol=1e-9)
+            or not np.allclose(parent_s[-1], [2.0, 2.0, 2.0], atol=1e-9)):
+        problems.append("the synthetic parent scale did not follow the clip")
+    if child_span > 1e-9 or not np.allclose(child_s, np.ones(3), atol=1e-9):
+        problems.append("the unmatched child changed scale across the crossing (a pop)")
+    turns = [_angle(RM.quat_to_mat(q), RM.quat_to_mat(q45)) for q in child_q]
+    if max(turns) > 1e-6:
+        problems.append("the unmatched child changed rotation across the crossing")
+    return problems, parent_span, child_span
+
+
 def check_retarget(src, take, tgt, path, args):
     """Retarget one take onto one rig, read it back, and return (metrics, problems)."""
     try:
@@ -668,9 +752,10 @@ def main():
     (un_problems, exact_dev, replaced_dev, inherit_dev, inherit_stretch,
      partial_dev, uniform_dev, rotated_dev, inside_dev, over_stretch,
      pop_dev) = _selftest_unmatched()
-    for problem in scale_problems + un_problems:
+    take_problems, take_parent_span, take_child_span = _selftest_retarget_take()
+    for problem in scale_problems + un_problems + take_problems:
         print(f"[check] FAIL self-test: {problem}", flush=True)
-    if scale_problems or un_problems:
+    if scale_problems or un_problems or take_problems:
         return 1
     print(f"[check] scale self-test: honest local 3-axis transfer accepted "
           f"({honest:.1e}), flattened y axis rejected ({flat:.2g} > {MAX_SCALE:g}), "
@@ -684,6 +769,9 @@ def main():
           f"({rotated_dev:.1e}), inside-budget cancel accepted ({inside_dev:.2g}), "
           f"over-budget fit inherits (stretch {over_stretch:.2g}), "
           f"one-frame pop rejected ({pop_dev:.2g})", flush=True)
+    print(f"[check] retarget_take self-test: parent scale span {take_parent_span:.2g}, "
+          f"unmatched child span {take_child_span:.2g} (one branch, no pop)",
+          flush=True)
 
     folder = os.path.normpath(os.path.abspath(args.folder))
     anims, chars, skipped, ignored, errors = load_rigs(folder)
