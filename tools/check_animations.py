@@ -558,6 +558,8 @@ def _selftest_retarget_inherit():
         _, child_q = _take_channel(channels, 3, "rotation")
     except AssertionError as exc:
         return [str(exc)], 0.0, 0.0
+    if any(len(values) != fps + 1 for values in (parent_s, child_s, child_q)):
+        return [f"the synthetic clip did not bake {fps + 1} frames"], 0.0, 0.0
     parent_span = float(np.ptp(parent_s, axis=0).max())
     child_span = float(np.ptp(child_s, axis=0).max())
     problems = []
@@ -585,8 +587,10 @@ def _selftest_retarget_cancel():
     only 1% per axis ([2.02, 1.98, 2.0]), leaving the 45-degree child 0.82% shear in
     its closest diagonal fit, inside UNMATCHED_TOL. Cancelling only an exact fit would
     cancel at the uniform ends (0.5 local scale) and inherit in the middle (1.0): a
-    0.5 pop. The whole-clip pre-scan sees the worst residual is inside the budget, so
-    the child must cancel on every frame, following the fit without a branch flip.
+    0.5 pop. With every frame inside the budget a per-frame choice would cancel here
+    too, so this clip proves the budget is really used and the bake follows the fit
+    on every frame without a branch flip; _selftest_retarget_inherit() is what
+    distinguishes the whole-clip pre-scan.
     """
     q45 = np.array([0.0, 0.0, np.sin(np.pi / 8), np.cos(np.pi / 8)])
     middle = [2.02, 1.98, 2.0]
@@ -612,6 +616,9 @@ def _selftest_retarget_cancel():
         _, child_q = _take_channel(channels, 3, "rotation")
     except AssertionError as exc:
         return [str(exc)], 0.0, 0.0, 0.0
+    if any(len(values) != fps + 1
+           for values in (parent_s, parent_q, child_s, child_q)):
+        return [f"the synthetic clip did not bake {fps + 1} frames"], 0.0, 0.0, 0.0
 
     # The fit the retarget had to cancel, in closed form and independent of
     # retarget_math: a 45-degree child gives x and y equal parent weights, so both
@@ -634,7 +641,10 @@ def _selftest_retarget_cancel():
     cancel_depth = float(np.max(np.abs(child_s - 1.0)))
 
     parent_turn = max(_angle(RM.quat_to_mat(q), np.eye(3)) for q in parent_q)
+    parent_rest = tgt.rest_world[2][:3, :3]
     problems = []
+    if not np.allclose(parent_rest, np.eye(3), atol=1e-12):
+        problems.append("the synthetic parent's rest pose is not axis aligned")
     if info["pairs"] != 3:
         problems.append(f"the synthetic clip matched {info['pairs']} "
                         "of 3 source joints")
