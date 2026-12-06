@@ -948,7 +948,7 @@ def _depth(rig, i):
     return d
 
 
-def _pos_bones(src, tgt, pairs, take):
+def displacement_bones(src, tgt, pairs, take):
     """Target bones that take the source's displacement, not just its rotation.
 
     Three cases. The root container always follows. A bone the source actually
@@ -993,22 +993,50 @@ def retarget_take(src, take, tgt, fps=60, scale=1.0, align_mode="none"):
         src_pts = np.array([src.rest_world[s][:3, 3] for s, _t in pairs], float)
         tgt_pts = np.array([tgt.rest_world[t][:3, 3] for _s, t in pairs], float)
         align = BM.umeyama_rotation(src_pts, tgt_pts)
-    mapping = {t: {"rest_world": src.rest_world[s]} for s, t in pairs}
+    mapping = {t: {"rest_world": src.rest_world[s],
+                   "rest_scale": np.asarray(src.rest_s[s], float)}
+               for s, t in pairs}
     rest_local = {t: (tgt.rest_t[t], tgt.rest_q[t], tgt.rest_s[t]) for t in tgt.order}
     rest_w = {t: tgt.rest_world[t] for t in tgt.order}
-    pos_bones = _pos_bones(src, tgt, pairs, take)
+    driven = displacement_bones(src, tgt, pairs, take)
 
     frames = max(2, int(round(take.duration * fps)) + 1)
     times = np.arange(frames, dtype=float) / fps
+
+    def source_at(t):
+        memo = {}
+        world = {tgt_i: take.world_at(src, src_i, float(t), memo)
+                 for src_i, tgt_i in pairs}
+        scales = {tgt_i: take.sample(src, src_i, float(t))[2]
+                  for src_i, tgt_i in pairs}
+        return world, scales
+
+    # Choose the unmatched-bone policy per bone for the whole clip. A frame-by-frame
+    # choice would pop a bone when a parent's scale crosses uniform (cancel) and
+    # anisotropic (inherit); the pre-scan takes the worst shear each bone would
+    # introduce, so the final bake is either cancel or inherit throughout.
+    cancel = set()
+    if len(pairs) < len(tgt.order):
+        worst = {}
+        for t in times:
+            src_world, src_scale = source_at(t)
+            _, residuals = RM.retarget_frame_rotational(
+                rest_w, rest_local, tgt.parent, tgt.order, mapping, src_world, scale,
+                align=align, pos_bones=driven, src_scale=src_scale,
+                return_residuals=True)
+            for b, residual in residuals.items():
+                worst[b] = max(worst.get(b, 0.0), residual)
+        cancel = {b for b, residual in worst.items()
+                  if residual <= RM.UNMATCHED_TOL}
+
     samples = {t: [] for t in tgt.order}
     prev = {}
     for t in times:
-        memo = {}
-        src_world = {tgt_i: take.world_at(src, src_i, float(t), memo)
-                     for src_i, tgt_i in pairs}
+        src_world, src_scale = source_at(t)
         locals_ = RM.retarget_frame_rotational(
             rest_w, rest_local, tgt.parent, tgt.order, mapping, src_world, scale,
-            align=align, pos_bones=pos_bones)
+            align=align, pos_bones=driven, src_scale=src_scale,
+            cancel_bones=cancel)
         for b in tgt.order:
             tr, q, sc = decompose(locals_[b])
             if b in prev and float(np.dot(prev[b], q)) < 0:
