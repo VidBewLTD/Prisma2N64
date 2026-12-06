@@ -297,7 +297,13 @@ class Retargeter:
         return L
 
     def locals_world(self, g, t):
-        """Mapped rig: transfer world-space deltas, independent of bone axes."""
+        """Mapped rig: transfer world-space deltas, independent of bone axes.
+
+        This Blender writer places joints in world space, so it uses
+        retarget_frame()'s uniform world factor. That is deliberately outside the
+        local three-axis contract of retarget_frame_rotational(), which the glTF
+        retarget and check_animations.py verify.
+        """
         nodes = {b: m["node"] for b, m in self.map_bones.items()}
         src = RM.source_worlds(g.local_at, g.parent, nodes, t)
         L = RM.retarget_frame(self.t_rest_world, self.t_rest_local, self.t_parent,
